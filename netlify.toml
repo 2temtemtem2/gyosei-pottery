@@ -5,3 +5,37 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# 制作用・決済用のページは、URLを知っていれば開けるが検索結果には出さない
+[[headers]]
+  for = "/stripe-setup*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/select*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/instagram-kit*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/photo-guide*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/designs/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/logo-src/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/pay*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/thanks*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
