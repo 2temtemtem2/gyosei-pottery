@@ -40,7 +40,7 @@
   <p class="sub">Netlify（公開）＋ Stripe（決済）方式。決済リンクを手作業で6本作る必要はありません。</p>
 
   <div class="arch">
-    <b>この方式のいいところ：</b>購入ボタンが押されると、サーバー関数がその商品の価格で決済ページを自動生成します。だから <b>Stripeでやるのは「キーを1個コピーして貼る」だけ</b>。新商品もサイトの商品リストに1行足すだけで対応できます。
+    <b>この方式のいいところ：</b>購入ボタンが押されると、サーバー関数がその商品の価格で決済ページを自動生成します。だから <b>商品ごとの設定はStripe側では不要</b>。まずテスト用キーで試し、準備がそろってから本番用キーに進みます。
   </div>
 
   <div class="phase">◯ フェーズ1：Netlifyで公開する</div>
@@ -62,15 +62,15 @@
     </div>
   </div>
 
-  <div class="phase">◯ フェーズ2：Stripeをつなぐ（あとでOK）</div>
+  <div class="phase">◯ フェーズ2：テスト用キーで試す（お金は動きません）</div>
 
   <div class="step">
     <div class="no">3</div>
     <div>
       <h2>Stripe に登録（無料）</h2>
-      <p><a href="https://dashboard.stripe.com/register">dashboard.stripe.com/register</a> で登録。本人確認（氏名・住所・振込先口座）を済ませます。</p>
+      <p><a href="https://dashboard.stripe.com/register">dashboard.stripe.com/register</a> でメールアドレスを登録します。テストだけなら、本人確認や振込先口座の入力は後回しで大丈夫です。</p>
       <div class="fee">
-        <div>初期費用 <b>¥0</b></div><div>月額 <b>¥0</b></div><div>手数料 <b>3.6%</b></div>
+        <div>初期費用 <b>¥0</b></div><div>月額 <b>¥0</b></div><div>カード手数料 <b>3.6%</b></div>
       </div>
     </div>
   </div>
@@ -78,37 +78,77 @@
   <div class="step">
     <div class="no">4</div>
     <div>
-      <h2>シークレットキーをコピー</h2>
-      <p>Stripe管理画面 →「開発者」→「APIキー」→ <b>「シークレットキー」</b>（<code>sk_live_...</code>）をコピー。</p>
-      <div class="box warn">シークレットキーは<b>パスワードと同じ</b>くらい大事です。人に見せたりチャットに貼ったりしないこと。貼るのは次の「Netlifyの環境変数」だけ。</div>
+      <h2>テスト用のシークレットキーをコピー</h2>
+      <p>Stripeのサンドボックス（テスト環境）で <a href="https://dashboard.stripe.com/test/apikeys">APIキーのページ</a>を開き、<b>「シークレットキー」</b>をコピーします。<code>sk_test_</code> で始まるものがテスト用です。</p>
+      <div class="box warn">シークレットキーは<b>パスワードと同じ</b>くらい大事です。チャットやメールには貼らず、次の「Netlifyの環境変数」にだけ貼ってください。</div>
     </div>
   </div>
 
   <div class="step">
     <div class="no">5</div>
     <div>
-      <h2>Netlifyにキーを登録して完了</h2>
-      <p>Netlifyのサイト →「Site configuration」→「Environment variables」→「Add a variable」で、</p>
+      <h2>Netlifyの「Deploy Previews」にだけ登録</h2>
+      <p>Netlifyのサイト →「Project configuration」→「Environment variables」→「Add a variable」で、</p>
       <ul>
         <li>キー名：<code>STRIPE_SECRET_KEY</code></li>
-        <li>値：さっきコピーした <code>sk_live_...</code></li>
+        <li>「Contains secret values」にチェック</li>
+        <li>値はデプロイの種類ごとに分ける設定にし、<b>「Deploy Previews」の欄だけ</b>に <code>sk_test_...</code> を貼る</li>
+        <li><b>「Production」は空のまま</b>にする</li>
       </ul>
-      <p style="margin-top:8px;">保存したら「Deploys」→「Trigger deploy」で再公開。これで<b>購入ボタンが本物の決済につながり、買える状態の完成</b>です。</p>
+      <p style="margin-top:8px;">保存したら、確認用ページ（Deploy Preview）をもう一度デプロイすると反映されます。</p>
+      <div class="box">こうすると、確認用ページだけで決済を試せます。公開中のサイトは「販売準備中」のままです。</div>
     </div>
   </div>
 
-  <div class="phase">◯ フェーズ3：仕上げ</div>
   <div class="step">
     <div class="no">6</div>
     <div>
-      <h2>特定商取引法ページを記入</h2>
-      <p><code>tokushoho.html</code> のオレンジ色の箇所（氏名・住所・電話）を実際の情報に。ネット販売では法律で必須です。私（Claude）が記入・公開まで対応します。</p>
+      <h2>テストカードで買ってみる</h2>
+      <p>確認用ページで「購入する」を押し、カード番号 <code>4242 4242 4242 4242</code>、有効期限は未来の年月、CVCは好きな3桁で支払います。</p>
+      <ul>
+        <li>商品名と、商品代＋送料の合計が正しいか</li>
+        <li>支払い後に「ご注文ありがとうございます」が出るか</li>
+        <li>Stripeの管理画面に、お届け先と電話番号つきで注文が載るか</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">◯ フェーズ3：本番の販売を始める</div>
+
+  <div class="step">
+    <div class="no">7</div>
+    <div>
+      <h2>先に、お店の中身をそろえる</h2>
+      <p>本番キーを入れて再公開すると、<b>その時点から誰でも実際に購入できます</b>。先に次の3つを済ませてください。</p>
+      <ul>
+        <li>商品写真を、仮の写真から実物に差し替える</li>
+        <li><code>tokushoho.html</code>（特定商取引法に基づく表記）の氏名・住所・電話番号を記入する</li>
+        <li>価格・サイズ・送料を確定する</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="no">8</div>
+    <div>
+      <h2>Stripeの本番利用を申請</h2>
+      <p>Stripeの管理画面で、事業者情報・本人確認・振込先口座を登録します。</p>
+      <p>あわせて、「設定」→「ビジネス」→<a href="https://dashboard.stripe.com/settings/emails">「顧客へのメール」</a>で「成功した決済」をオンにしてください。オンにしないと、注文完了ページで案内している確認メールが届きません（テスト決済ではオンでも自動送信されません）。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="no">9</div>
+    <div>
+      <h2>本番キーを「Production」に登録</h2>
+      <p>本番環境のAPIキーのページで「シークレットキーを作成」を選び、できたキー（<code>sk_live_...</code> または <code>rk_live_...</code>）を、Netlifyの <code>STRIPE_SECRET_KEY</code> の<b>「Production」の欄</b>に貼ります。</p>
+      <p>「Deploys」→「Trigger deploy」で再公開すると販売開始です。</p>
+      <div class="box warn">本番用のシークレットキーは、作ったときに一度しか表示されません。</div>
     </div>
   </div>
 
   <div class="box" style="margin-top:30px;">
-    <b>あなたがやるのは：</b>①Netlify登録＋接続 → ②Stripe登録 → ③キーをNetlifyに貼る、の3つだけ。<br>
-    キーを貼るまでは購入ボタンは「販売準備中です」と表示され、誤購入は起きません。フェーズ2は後回しでもOKです。
+    「Production」にキーを入れるまで、公開中のサイトの購入ボタンは「販売準備中です」と表示され、誤購入は起きません。
   </div>
 </div>
 </body>

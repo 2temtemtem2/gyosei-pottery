@@ -19,7 +19,7 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: 'Method Not Allowed' };
   }
 
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = (process.env.STRIPE_SECRET_KEY || '').trim(); // 貼り付け時の空白・改行を除く
   if (!key) {
     // Stripe未設定（キー未登録）。フロント側で「準備中」を表示させる。
     return { statusCode: 503, body: JSON.stringify({ error: 'not_configured' }) };
@@ -37,6 +37,7 @@ exports.handler = async (event) => {
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
+      locale: 'ja',
       line_items: [{
         price_data: {
           currency: 'jpy',
@@ -46,6 +47,7 @@ exports.handler = async (event) => {
         quantity: 1,
       }],
       shipping_address_collection: { allowed_countries: ['JP'] },
+      phone_number_collection: { enabled: true }, // 配送伝票に必要
       shipping_options: [{
         shipping_rate_data: {
           type: 'fixed_amount',
@@ -63,6 +65,7 @@ exports.handler = async (event) => {
       body: JSON.stringify({ url: session.url }),
     };
   } catch (e) {
-    return { statusCode: 500, body: JSON.stringify({ error: e.message }) };
+    console.error('create-checkout failed:', e.type, e.message); // 詳細はNetlifyの関数ログで確認
+    return { statusCode: 500, body: JSON.stringify({ error: 'checkout_failed' }) };
   }
 };
