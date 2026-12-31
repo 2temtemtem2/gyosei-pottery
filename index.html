@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>暁星 GYOSEI｜普段使いの器</title>
-<meta name="description" content="暁星（ぎょうせい）の、手仕事でつくる普段使いの器。飯碗、湯呑、小皿、マグ、中鉢、七寸皿をご紹介しています。">
-<meta name="theme-color" content="#f1f6f3">
+<title>暁星 GYOSEI｜普段使いのうつわ</title>
+<meta name="description" content="暁星（ぎょうせい）の、手仕事でつくる普段使いの器。飯碗、湯呑、小皿、マグ、中鉢、七寸皿と、小さな置物をご紹介しています。">
+<meta name="theme-color" content="#111716">
 <link rel="canonical" href="https://gyosei-utsuwa.netlify.app/">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -21,83 +21,88 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1e2c27; --text:#3b5147; --sub:#54705f; --accent:#4a6b5d; --accent-dark:#38544a; --line:#c9dbd2; --bg:#f1f6f3; --pad:clamp(20px,4vw,48px); }
+  :root { --bg:#111716; --panel:#1a2221; --ink:#f0efe8; --text:#cfd5cf; --sub:#a0aca5; --line:#3a4744; --copper:#d8935f; --pad:clamp(20px,4vw,56px); }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; scroll-padding-top:88px; -webkit-text-size-adjust:100%; }
+  html { scroll-behavior:smooth; scroll-padding-top:80px; -webkit-text-size-adjust:100%; background:var(--bg); }
   body { font-family:'Noto Sans JP',sans-serif; color:var(--ink); background:var(--bg); font-weight:400; line-height:1.95; -webkit-font-smoothing:antialiased; }
-  h1, h2, h3, .strip, .concept p, .works-note, .card .desc { word-break:auto-phrase; text-wrap:balance; }
-  a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-  .wrap { max-width:1240px; margin:0 auto; padding:0 var(--pad); }
-  .site-header { position:sticky; top:0; background:rgba(241,246,243,.94); backdrop-filter:blur(8px); z-index:10; }
-  .site-header .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:16px; padding-bottom:16px; }
+  h1, h2, h3, .lead, .other strong, .works-note, .card .desc { word-break:auto-phrase; text-wrap:balance; }
+  a:focus-visible, button:focus-visible { outline:2px solid var(--copper); outline-offset:4px; }
+  .wrap { max-width:1320px; margin:0 auto; padding:0 var(--pad); }
+  .site-header { position:sticky; top:0; background:rgba(17,23,22,.94); z-index:10; }
+  .site-header .wrap { display:flex; align-items:center; gap:36px; padding-top:14px; padding-bottom:14px; }
   .logo { font-family:'Shippori Mincho',serif; font-size:25px; letter-spacing:.3em; color:var(--ink); text-decoration:none; white-space:nowrap; }
-  nav { display:flex; gap:36px; }
-  nav a { font-size:14px; letter-spacing:.1em; color:var(--text); text-decoration:none; padding:10px 0; white-space:nowrap; }
-  nav a:hover { color:var(--ink); text-decoration:underline; text-underline-offset:8px; text-decoration-thickness:1px; }
-  .hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:56px; padding-top:24px; padding-bottom:40px; }
-  .hero h1 { font-family:'Shippori Mincho',serif; font-size:clamp(36px,4.6vw,60px); font-weight:400; line-height:1.5; letter-spacing:.06em; }
-  .hero-text p { margin-top:28px; color:var(--text); font-size:16px; max-width:27em; }
-  .hero-text .cta { display:inline-block; margin-top:32px; font-size:15px; letter-spacing:.1em; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding:8px 0; }
-  .hero-text .cta:hover { color:var(--accent); }
-  .hero-img { height:min(74vh,700px); min-height:440px; border-radius:2px; overflow:hidden; background:#e7f0ea; }
-  .strip { font-family:'Shippori Mincho',serif; text-align:center; font-size:clamp(19px,2vw,24px); letter-spacing:.16em; color:var(--text); padding:88px 24px; }
-  .works { padding-bottom:112px; }
-  .sec-title { text-align:center; font-family:'Shippori Mincho',serif; font-size:28px; font-weight:500; letter-spacing:.14em; line-height:1.6; }
-  .works-note { text-align:center; font-size:14px; color:var(--text); margin-top:12px; }
-  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:64px 40px; margin-top:48px; }
+  nav { display:flex; align-items:center; gap:32px; flex:1; }
+  nav a { font-size:14px; letter-spacing:.08em; color:var(--text); text-decoration:none; padding:8px 0; white-space:nowrap; }
+  nav a:hover { color:var(--ink); }
+  .pages { display:flex; gap:24px; margin-right:auto; }
+  .pages a { font-size:15px; border-bottom:2px solid transparent; }
+  .pages a[aria-current] { color:var(--ink); border-color:var(--copper); }
+  .hero { display:grid; grid-template-columns:auto 1fr; gap:clamp(32px,6vw,96px); align-items:center; padding-top:24px; padding-bottom:72px; }
+  .hero h1 { writing-mode:vertical-rl; font-family:'Shippori Mincho',serif; font-size:clamp(40px,5vw,68px); font-weight:400; line-height:1.6; letter-spacing:.12em; height:min(74vh,680px); padding-top:8px; }
+  .panels { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:10px; height:min(74vh,680px); }
+  .panels img { width:100%; height:100%; display:block; object-fit:cover; }
+  .intro { display:grid; grid-template-columns:1fr auto; gap:24px 56px; align-items:end; padding-bottom:112px; }
+  .lead { font-family:'Shippori Mincho',serif; font-size:clamp(20px,2.1vw,28px); line-height:1.9; letter-spacing:.06em; }
+  .intro p + p { margin-top:14px; color:var(--text); font-size:16px; max-width:34em; }
+  .cta { font-size:15px; letter-spacing:.08em; color:var(--ink); text-decoration:none; border:1px solid var(--copper); padding:12px 28px; white-space:nowrap; }
+  .cta:hover { background:var(--copper); color:#1a120c; }
+  .works { padding-bottom:120px; }
+  .sec-title { font-family:'Shippori Mincho',serif; font-size:clamp(26px,2.6vw,36px); font-weight:500; letter-spacing:.1em; line-height:1.6; }
+  .works-note { font-size:14px; color:var(--text); margin-top:6px; }
+  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:64px 28px; margin-top:40px; }
   .card { display:flex; flex-direction:column; }
-  .card .ph { aspect-ratio:4/5; border-radius:2px; overflow:hidden; background:#e7f0ea; }
-  .card .ph svg, .card .ph img, .hero-img img, .hero-img svg, .about-photo img, .about-photo svg { width:100%; height:100%; display:block; object-fit:cover; }
-  .card h3 { font-family:'Shippori Mincho',serif; font-size:20px; font-weight:500; letter-spacing:.04em; line-height:1.6; margin-top:18px; }
+  .card .ph { aspect-ratio:4/5; overflow:hidden; background:var(--panel); }
+  .card .ph svg, .card .ph img { width:100%; height:100%; display:block; object-fit:cover; }
+  .card .ph.temp img { filter:grayscale(1) contrast(1.08) brightness(.82); }
+  .card h3 { font-family:'Shippori Mincho',serif; font-size:21px; font-weight:500; letter-spacing:.06em; line-height:1.6; margin-top:18px; }
   .card .desc { font-size:14px; line-height:1.8; color:var(--sub); margin-top:2px; }
   .card .spec { font-size:13px; line-height:1.8; color:var(--sub); margin-top:4px; }
   .card .buyline { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:auto; padding-top:14px; }
-  .card .price { font-size:17px; font-weight:500; color:var(--ink); white-space:nowrap; }
+  .card .price { font-size:17px; font-weight:500; white-space:nowrap; }
   .card .price small { font-size:12px; font-weight:400; color:var(--sub); margin-left:4px; }
-  .buy { font-size:14px; letter-spacing:.1em; color:#fff; background:var(--accent); min-height:44px; padding:8px 24px; border:1px solid var(--accent); border-radius:2px; cursor:pointer; font-family:inherit; white-space:nowrap; transition:background .2s; }
-  .buy:hover { background:var(--accent-dark); }
-  .buy:disabled { background:transparent; color:var(--sub); border-color:var(--line); cursor:default; }
-  .card .msg { font-size:13px; line-height:1.7; color:#8a3d22; }
+  .buy { font-size:14px; letter-spacing:.08em; color:#1a120c; font-weight:500; background:var(--copper); min-height:44px; padding:8px 24px; border:1px solid var(--copper); cursor:pointer; font-family:inherit; white-space:nowrap; transition:background .2s; }
+  .buy:hover { background:#e8aa7a; }
+  .buy:disabled { background:transparent; color:var(--sub); font-weight:400; border-color:var(--line); cursor:default; }
+  .card .msg { font-size:13px; line-height:1.7; color:#f3b08e; }
   .card .msg:not(:empty) { margin-top:10px; }
-  .concept { background:#e1ede7; padding:104px var(--pad); }
-  .concept .inner { max-width:760px; margin:0 auto; text-align:center; }
-  .concept p { font-family:'Shippori Mincho',serif; font-size:clamp(17px,1.6vw,20px); line-height:2.1; color:var(--text); letter-spacing:.04em; margin-top:26px; }
-  .concept p + p { margin-top:14px; }
-  .about { padding:104px var(--pad); max-width:1000px; margin:0 auto; }
-  .about-body { display:grid; grid-template-columns:300px 1fr; gap:56px; align-items:center; margin-top:44px; }
-  .about-photo { aspect-ratio:4/5; border-radius:2px; overflow:hidden; background:#dbe8e1; }
-  .about-body p { font-size:16px; color:var(--text); }
-  .about-body p + p { margin-top:18px; }
-  .about .maker { font-family:'Shippori Mincho',serif; font-size:18px; color:var(--ink); }
-  .info { background:#e8f0ec; padding:72px var(--pad); }
-  .info .grid { max-width:900px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:32px 56px; }
-  .info h3 { font-family:'Shippori Mincho',serif; font-size:17px; font-weight:500; letter-spacing:.06em; }
+  .about { background:var(--panel); }
+  .about .wrap { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(32px,6vw,96px); align-items:center; padding-top:96px; padding-bottom:96px; }
+  .about img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block; }
+  .about p { font-size:16px; color:var(--text); margin-top:20px; }
+  .about .maker { font-family:'Shippori Mincho',serif; font-size:19px; color:var(--ink); }
+  .info { padding-top:88px; padding-bottom:88px; }
+  .info .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:36px 56px; margin-top:32px; }
+  .info h3 { font-family:'Shippori Mincho',serif; font-size:18px; font-weight:500; letter-spacing:.06em; }
   .info p { font-size:15px; color:var(--text); overflow-wrap:anywhere; }
   .info a { color:inherit; text-underline-offset:4px; }
-  footer .wrap { padding-top:44px; padding-bottom:44px; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--sub); flex-wrap:wrap; gap:8px 28px; }
+  .other { background:#fff6e6; color:#24386b; text-decoration:none; display:block; }
+  .other .wrap { display:flex; align-items:center; justify-content:center; gap:clamp(20px,5vw,72px); padding-top:36px; padding-bottom:36px; }
+  .other img { height:200px; width:auto; display:block; }
+  .other strong { display:block; font-family:'Zen Maru Gothic',sans-serif; font-weight:700; font-size:clamp(20px,2.4vw,30px); line-height:1.6; }
+  .other span { font-family:'Zen Maru Gothic',sans-serif; font-weight:500; font-size:16px; text-decoration:underline; text-underline-offset:6px; }
+  footer .wrap { padding-top:36px; padding-bottom:36px; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--sub); flex-wrap:wrap; gap:8px 28px; }
   footer .links { display:flex; flex-wrap:wrap; gap:0 28px; }
   footer a { color:var(--sub); text-decoration:none; padding:10px 0; }
   footer a:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
   @media(max-width:820px){
-    html { scroll-padding-top:72px; }
-    .site-header .wrap { padding-top:8px; padding-bottom:8px; }
+    html { scroll-padding-top:68px; }
+    .site-header .wrap { gap:20px; padding-top:8px; padding-bottom:8px; }
     .logo { font-size:22px; letter-spacing:.2em; }
-    nav { gap:20px; } nav a { font-size:13px; letter-spacing:.04em; }
-    .hero { grid-template-columns:1fr; gap:32px; padding-top:20px; padding-bottom:0; }
-    .hero-text p { margin-top:18px; font-size:15px; } .hero-text .cta { margin-top:16px; }
-    .hero-img { height:auto; min-height:0; aspect-ratio:1/1; }
-    .strip { padding:64px 20px; letter-spacing:.1em; }
-    .sec-title { font-size:24px; }
+    nav { justify-content:flex-end; } nav > a { display:none; } .pages { margin:0; gap:22px; }
+    .hero { gap:18px; padding-top:12px; padding-bottom:40px; }
+    .hero h1 { font-size:clamp(30px,9vw,44px); line-height:1.5; letter-spacing:.08em; height:440px; }
+    .panels { grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1.3fr) minmax(0,1fr); gap:8px; height:440px; }
+    .panels img { min-height:0; }
+    .panels img:nth-child(2) { grid-column:1/-1; grid-row:1; }
+    .intro { grid-template-columns:1fr; justify-items:start; padding-bottom:80px; } .intro p + p { font-size:15px; }
     .works { padding-bottom:80px; }
-    .row { grid-template-columns:1fr 1fr; gap:44px 16px; margin-top:36px; }
+    .row { grid-template-columns:1fr 1fr; gap:44px 14px; margin-top:28px; }
     .card h3 { font-size:17px; margin-top:12px; } .card .desc { font-size:13px; }
-    .concept, .about { padding-top:76px; padding-bottom:76px; }
-    .info { padding-top:56px; padding-bottom:56px; }
-    .about-body { grid-template-columns:1fr; gap:28px; margin-top:32px; } .about-photo { aspect-ratio:4/3; }
-    .about-body p { font-size:15px; }
-    .info .grid { grid-template-columns:1fr; gap:24px; }
+    .about .wrap { grid-template-columns:1fr; padding-top:64px; padding-bottom:64px; } .about p { font-size:15px; }
+    .info { padding-top:64px; padding-bottom:64px; } .info .grid { grid-template-columns:1fr; gap:24px; }
+    .other img { height:130px; }
   }
   @media(max-width:520px){ .card .buyline { flex-direction:column; align-items:stretch; } .buy { width:100%; padding:8px; } }
   @media(prefers-reduced-motion:reduce){ html { scroll-behavior:auto; } .buy { transition:none; } }
@@ -122,6 +127,7 @@
   <div class="wrap">
     <a class="logo" href="#top" aria-label="暁星 トップへ">暁星</a>
     <nav aria-label="メインメニュー">
+      <div class="pages"><a href="./" aria-current="page">うつわ</a><a href="okimono.html">置物</a></div>
       <a href="#works">作品</a>
       <a href="#about">作り手</a>
       <a href="#info">ご購入案内</a>
@@ -131,38 +137,36 @@
 
 <main id="top">
 <section class="wrap hero">
-  <div class="hero-text">
-    <h1>暁の空を、<br>食卓の器に。</h1>
-    <p>毎日の暮らしのために生まれた、手仕事の普段使いの器。使うほどに味わいを増し、静かに日々に寄り添います。</p>
-    <a class="cta" href="#works">器を見る</a>
+  <h1>暁の空を、<br>食卓の器に。</h1>
+  <div class="panels">
+    <img src="images/utsuwa-glaze.jpg" alt="鉄色の縁に、青みがかった釉薬が流れる器" width="555" height="1000">
+    <img src="images/utsuwa-teal.jpg" alt="深い青緑の鉢を重ねたところ" width="671" height="850" fetchpriority="high">
+    <img src="images/utsuwa-yellow.jpg" alt="黒い外側と、黄色い内側の鉢" width="564" height="888">
   </div>
-  <div class="hero-img"><img src="images/hero.jpg" alt="手仕事の器" width="900" height="1100" fetchpriority="high" onerror="this.parentNode.innerHTML=window.__vessel('deepbowl')"></div>
 </section>
 
-<p class="strip">名もない一日を、少しだけ豊かに。</p>
+<section class="wrap intro">
+  <div>
+    <p class="lead">名もない一日を、少しだけ豊かに。</p>
+    <p>暁星は、夜明けにひときわ輝く明けの明星。飽きのこないかたち、料理を引き立てる色。毎日使ってこそ育っていく、普段使いの器です。</p>
+  </div>
+  <a class="cta" href="#works">器を見る</a>
+</section>
 
 <section class="wrap works" id="works">
-  <h2 class="sec-title">作品</h2>
+  <h2 class="sec-title">うつわ</h2>
   <p class="works-note" id="soon-note" hidden>オンラインショップは、ただいま販売準備中です。</p>
-  <!-- ★ 実物の写真にすべて差し替えたら、次の1行を消してください -->
-  <p class="works-note">写真はイメージです。実際の作品の写真に順次差し替えます。</p>
+  <!-- ★ 下の商品写真（モノクロ）を実物にすべて差し替えたら、次の1行を消してください -->
+  <p class="works-note">モノクロの商品写真はイメージです。実際の作品の写真に順次差し替えます。</p>
   <div class="row" id="product-row"></div>
   <noscript><p class="works-note">作品の一覧を表示するには、JavaScriptを有効にしてください。</p></noscript>
 </section>
 
-<section class="concept" id="concept">
-  <div class="inner">
-    <h2 class="sec-title">暁星について</h2>
-    <p>暁星は、夜明けにひときわ輝く明けの明星。</p>
-    <p>特別な日のためではなく、名もない一日のための器を作っています。飽きのこないかたち、料理を引き立てる色。毎日使ってこそ、器は育っていく。</p>
-  </div>
-</section>
-
 <section class="about" id="about">
-  <h2 class="sec-title">作り手について</h2>
-  <div class="about-body">
-    <div class="about-photo"><img src="images/about.jpg" alt="棚に並ぶ、つくりかけの器" width="900" height="1100" loading="lazy" onerror="this.parentNode.innerHTML=window.__vessel('cup')"></div>
+  <div class="wrap">
+    <img src="images/utsuwa-checker.jpg" alt="黒と赤茶の市松模様の器" width="501" height="492" loading="lazy">
     <div>
+      <h2 class="sec-title">作り手について</h2>
       <p>暁星の器は、ひとつひとつ手仕事で作られています。轆轤（ろくろ）をひき、釉薬をかけ、窯で焼き上げる。同じものはふたつとなく、それぞれに手のあとが残ります。</p>
       <p>華美な装飾はありません。毎日の食卓で、料理を引き立て、手になじむこと。そんな「使うための器」を目指しています。長く使ううちに生まれる小さな貫入（かんにゅう）や色の変化も、どうぞ愉しんでください。</p>
       <p class="maker">陶芸家　暁星</p>
@@ -170,7 +174,8 @@
   </div>
 </section>
 
-<section class="info" id="info" aria-label="ご購入案内">
+<section class="wrap info" id="info">
+  <h2 class="sec-title">ご購入案内</h2>
   <div class="grid">
     <div><h3>配送について</h3><p>ご注文から3〜5営業日以内に発送します。割れ物のため、緩衝材で丁寧に梱包してお届けします。</p></div>
     <div><h3>送料</h3><p>全国一律 ¥770</p></div>
@@ -179,6 +184,13 @@
     <div><h3>お問い合わせ</h3><p><a href="mailto:freemail.service05@gmail.com">freemail.service05@gmail.com</a></p></div>
   </div>
 </section>
+
+<a class="other" href="okimono.html">
+  <div class="wrap">
+    <img src="images/okimono-robots.webp" alt="" width="1117" height="1123" loading="lazy">
+    <div><strong>ちいさな置物もあります。</strong><span>置物のページへ</span></div>
+  </div>
+</a>
 </main>
 
 <footer>
@@ -197,17 +209,17 @@
      stripe: '' の '' の中に決済リンクURLを貼るだけで買える状態になります。
      例）stripe: 'https://buy.stripe.com/xxxxxxxx'
      =========================================================== */
-  /* ★ img は「仮の写真」です。お父様の作品写真が撮れたら images/ に入れて差し替えてください。
+  /* ★ temp:true は「仮の写真」（モノクロで表示）。実物の写真を images/ に入れて img を差し替えたら、temp:true を消してください。
      価格の正本はサーバー関数側（netlify/functions/create-checkout.js）です。id はそちらと一致させます。 */
   /* spec にサイズや「電子レンジ可」などを書くと、説明文の下に表示されます。空なら何も出ません。
      例）spec:'径12cm × 高さ6cm／電子レンジ可' */
   const PRODUCTS = [
-    { id:'meshiwan',  name:'粉引 飯碗',   price:'¥3,200', desc:'やさしい白化粧のごはん茶碗', spec:'', type:'bowl',      img:'images/p1-meshiwan.jpg'  },
-    { id:'yunomi',    name:'灰釉 湯呑',   price:'¥2,400', desc:'手になじむ普段の湯呑',       spec:'', type:'cup',       img:'images/p2-yunomi.jpg'    },
-    { id:'kozara',    name:'刷毛目 小皿', price:'¥1,800', desc:'取り皿にちょうどいい一枚',   spec:'', type:'plate',     img:'images/p3-kozara.jpg'    },
-    { id:'mug',       name:'青磁 マグ',   price:'¥3,600', desc:'毎朝のコーヒーに',           spec:'', type:'mug',       img:'images/p4-mug.jpg'       },
-    { id:'nakabachi', name:'白磁 中鉢',   price:'¥4,200', desc:'煮物やサラダに映える深鉢',   spec:'', type:'deepbowl',  img:'images/p5-nakabachi.jpg' },
-    { id:'oozara',    name:'青磁 七寸皿', price:'¥4,800', desc:'メイン料理を受けとめる大皿', spec:'', type:'largeplate',img:'images/p6-oozara.jpg'    },
+    { id:'meshiwan',  name:'粉引 飯碗',   price:'¥3,200', desc:'やさしい白化粧のごはん茶碗', spec:'', temp:true, type:'bowl',      img:'images/p1-meshiwan.jpg'  },
+    { id:'yunomi',    name:'灰釉 湯呑',   price:'¥2,400', desc:'手になじむ普段の湯呑',       spec:'', temp:true, type:'cup',       img:'images/p2-yunomi.jpg'    },
+    { id:'kozara',    name:'刷毛目 小皿', price:'¥1,800', desc:'取り皿にちょうどいい一枚',   spec:'', temp:true, type:'plate',     img:'images/p3-kozara.jpg'    },
+    { id:'mug',       name:'青磁 マグ',   price:'¥3,600', desc:'毎朝のコーヒーに',           spec:'', temp:true, type:'mug',       img:'images/p4-mug.jpg'       },
+    { id:'nakabachi', name:'白磁 中鉢',   price:'¥4,200', desc:'煮物やサラダに映える深鉢',   spec:'', temp:true, type:'deepbowl',  img:'images/p5-nakabachi.jpg' },
+    { id:'oozara',    name:'青磁 七寸皿', price:'¥4,800', desc:'メイン料理を受けとめる大皿', spec:'', temp:true, type:'largeplate',img:'images/p6-oozara.jpg'    },
   ];
 
   /* 青磁の器イラスト（写真が用意できたら data-img に画像URLを入れて差し替え可） */
@@ -311,7 +323,7 @@
     const el = document.createElement('article');
     el.className = 'card';
     el.innerHTML =
-      '<div class="ph">'+media(p)+'</div>'+
+      '<div class="ph'+(p.temp ? ' temp' : '')+'">'+media(p)+'</div>'+
       '<h3 id="name-'+p.id+'">'+p.name+'</h3>'+
       '<p class="desc">'+p.desc+'</p>'+
       (p.spec ? '<p class="spec">'+p.spec+'</p>' : '')+

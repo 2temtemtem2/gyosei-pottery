@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>置物｜暁星 GYOSEI</title>
+<meta name="description" content="暁星（ぎょうせい）の、やきものの小さな置物。青い屋根の家、ロボット、かばんの花入れをご紹介しています。">
+<meta name="theme-color" content="#fff6e6">
+<link rel="canonical" href="https://gyosei-utsuwa.netlify.app/okimono">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="暁星 GYOSEI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="置物｜暁星 GYOSEI">
+<meta property="og:description" content="青い屋根の家、ロボット、かばんの花入れ。やきものの小さな置物です。">
+<meta property="og:url" content="https://gyosei-utsuwa.netlify.app/okimono">
+<meta property="og:image" content="https://gyosei-utsuwa.netlify.app/images/ogp-okimono.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff6e6; --ink:#24386b; --text:#46527a; --peach:#fbd9c6; --sky:#cfe3f1; --butter:#fbe3a0; --mint:#d3e6d0; --pad:clamp(16px,4vw,56px); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%; }
+  body { font-family:'Zen Maru Gothic',sans-serif; font-weight:500; color:var(--ink); background:var(--bg); line-height:1.9; -webkit-font-smoothing:antialiased; }
+  h1, h2, h3, p, .other strong { word-break:auto-phrase; }
+  h1, h2, h3, .hero > p, .other strong { text-wrap:balance; }
+  a:focus-visible { outline:3px solid var(--ink); outline-offset:4px; border-radius:6px; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 var(--pad); }
+  .site-header { position:sticky; top:0; background:rgba(255,246,230,.95); z-index:10; }
+  .site-header .wrap { display:flex; align-items:center; gap:36px; padding-top:14px; padding-bottom:14px; }
+  .logo { font-family:'Shippori Mincho',serif; font-size:25px; letter-spacing:.3em; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  nav { display:flex; align-items:center; gap:32px; flex:1; }
+  nav a { font-size:15px; color:var(--ink); text-decoration:none; padding:6px 0; white-space:nowrap; }
+  .pages { display:flex; gap:8px; margin-right:auto; }
+  .pages a { padding:6px 18px; border-radius:99px; }
+  .pages a[aria-current] { background:var(--ink); color:#fff; }
+  nav a:hover { text-decoration:underline; text-underline-offset:6px; }
+  .hero { position:relative; overflow:hidden; background:var(--sky); border-radius:36px; text-align:center; padding:clamp(36px,5vw,64px) 24px 0; margin-top:8px; }
+  .hero h1 { font-size:clamp(30px,5vw,60px); font-weight:700; line-height:1.45; }
+  .hero > p { font-size:clamp(15px,1.4vw,18px); margin-top:10px; color:var(--ink); }
+  .scene { position:relative; display:flex; justify-content:center; align-items:flex-end; gap:clamp(12px,3vw,44px); padding:28px 0 56px; }
+  .scene::before { content:''; position:absolute; left:-30%; right:-30%; bottom:-190px; height:330px; border-radius:50%; background:var(--mint); }
+  .scene img { position:relative; width:auto; display:block; filter:drop-shadow(0 10px 8px rgba(36,56,107,.22)); }
+  .scene .s-house { height:clamp(150px,23vw,300px); } .scene .s-robot { height:clamp(150px,23vw,293px); } .scene .s-bag { height:clamp(150px,24vw,316px); }
+  .items { padding-top:88px; padding-bottom:96px; }
+  h2 { font-size:clamp(24px,2.8vw,36px); font-weight:700; line-height:1.5; }
+  .note { font-size:15px; color:var(--text); margin-top:6px; }
+  .grid { display:grid; grid-template-columns:repeat(6,1fr); gap:36px 22px; margin-top:32px; }
+  .item { grid-column:span 2; } .item.wide { grid-column:span 4; }
+  .stage { height:420px; border-radius:28px; display:grid; place-items:center; padding:34px; overflow:hidden; }
+  .stage img { max-width:100%; max-height:352px; width:auto; height:auto; display:block; filter:drop-shadow(0 14px 10px rgba(60,40,20,.24)); transition:transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .item:hover .stage img { transform:rotate(-2.5deg) scale(1.03); }
+  .peach { background:var(--peach); } .sky { background:var(--sky); } .butter { background:var(--butter); } .mint { background:var(--mint); }
+  .item h3 { font-size:20px; font-weight:700; line-height:1.5; margin-top:14px; }
+  .item p { font-size:15px; line-height:1.75; color:var(--text); }
+  .about { background:var(--butter); }
+  .about .wrap { max-width:820px; text-align:center; padding-top:72px; padding-bottom:72px; }
+  .about p { font-size:17px; margin-top:14px; text-wrap:balance; }
+  .other { display:block; background:#111716; color:#f0efe8; text-decoration:none; }
+  .other .wrap { display:flex; align-items:center; justify-content:center; gap:clamp(20px,5vw,72px); padding-top:0; padding-bottom:0; }
+  .other img { width:min(42%,380px); height:240px; object-fit:cover; display:block; }
+  .other strong { display:block; font-family:'Shippori Mincho',serif; font-weight:400; font-size:clamp(20px,2.4vw,30px); line-height:1.7; letter-spacing:.06em; }
+  .other span { font-size:15px; text-decoration:underline; text-underline-offset:6px; }
+  footer .wrap { padding-top:32px; padding-bottom:32px; display:flex; justify-content:space-between; align-items:center; font-size:14px; flex-wrap:wrap; gap:8px 28px; }
+  footer .links { display:flex; flex-wrap:wrap; gap:0 28px; }
+  footer a { color:var(--ink); text-decoration:none; padding:10px 0; }
+  footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+  @media(max-width:820px){
+    .site-header .wrap { gap:16px; padding-top:8px; padding-bottom:8px; }
+    .logo { font-size:22px; letter-spacing:.2em; }
+    nav { justify-content:flex-end; } nav > a { display:none; } .pages { margin:0; gap:4px; } .pages a { padding:6px 14px; }
+    .hero { border-radius:26px; padding-left:14px; padding-right:14px; }
+    .scene { gap:10px; padding:24px 0 34px; } .scene::before { bottom:-230px; }
+    .scene .s-bag { display:none; } .scene .s-house, .scene .s-robot { height:auto; width:50%; min-width:0; max-width:260px; }
+    .items { padding-top:60px; padding-bottom:72px; }
+    .grid { grid-template-columns:1fr 1fr; gap:28px 12px; margin-top:24px; } .item { grid-column:span 1; } .item.wide { grid-column:1/-1; }
+    .stage { height:250px; border-radius:22px; padding:20px; } .stage img { max-height:210px; } .wide .stage { height:300px; } .wide .stage img { max-height:260px; }
+    .item h3 { font-size:17px; margin-top:10px; } .item p { font-size:14px; }
+    .about p { font-size:15px; } .other img { height:180px; }
+  }
+  @media(prefers-reduced-motion:reduce){ html { scroll-behavior:auto; } .stage img { transition:none; } .item:hover .stage img { transform:none; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="暁星 トップへ">暁星</a>
+    <nav aria-label="メインメニュー">
+      <div class="pages"><a href="./">うつわ</a><a href="okimono.html" aria-current="page">置物</a></div>
+      <a href="./#about">作り手</a>
+      <a href="mailto:freemail.service05@gmail.com">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <h1>ちいさな、棚のなかまたち。</h1>
+    <p>家と、ロボットと、かばん。やきものの置物です。</p>
+    <div class="scene">
+      <img class="s-house" src="images/okimono-houses.webp" alt="青い屋根の家の置物、大と小" width="1200" height="965" fetchpriority="high">
+      <img class="s-robot" src="images/okimono-robots.webp" alt="立っているロボットと、座っているロボットの置物" width="1117" height="1123">
+      <img class="s-bag" src="images/okimono-bag-brown.webp" alt="ドライフラワーを挿した、かばんの形の花入れ" width="659" height="900">
+    </div>
+  </section>
+</div>
+
+<section class="wrap items" id="items">
+  <h2>なかまの紹介</h2>
+  <p class="note">価格とサイズは、決まりしだい掲載します。</p>
+  <!-- 名前は仮です。価格が決まったら、各説明文の下に書き足してください -->
+  <div class="grid">
+    <article class="item wide">
+      <div class="stage sky"><img src="images/okimono-houses.webp" alt="青い瓦屋根と丸い窓の家、大と小" width="1200" height="965" loading="lazy"></div>
+      <h3>青い屋根の家</h3>
+      <p>藍色の屋根に、ころんとした煙突。大と小、並べると小さな町になります。</p>
+    </article>
+    <article class="item">
+      <div class="stage butter"><img src="images/okimono-robot-stand.webp" alt="立っているロボット。目はバツ印で、胸に青い丸いボタン" width="588" height="900" loading="lazy"></div>
+      <h3>立っているロボット</h3>
+      <p>バツ印の目と、胸の青いボタン。</p>
+    </article>
+    <article class="item">
+      <div class="stage mint"><img src="images/okimono-robot-sit.webp" alt="座っているロボット。頭に青いねじまき" width="425" height="900" loading="lazy"></div>
+      <h3>座っているロボット</h3>
+      <p>頭のねじまきが目じるし。ちょこんと座っています。</p>
+    </article>
+    <article class="item">
+      <div class="stage peach"><img src="images/okimono-bag-brown.webp" alt="茶色に白い釉薬が流れる、かばんの形の花入れ" width="659" height="900" loading="lazy"></div>
+      <h3>かばんの花入れ　茶</h3>
+      <p>とろりと流れた白い釉薬。ドライフラワーを挿して。</p>
+    </article>
+    <article class="item">
+      <div class="stage sky"><img src="images/okimono-bag-white.webp" alt="青白い釉薬の、かばんの形の花入れ" width="767" height="715" loading="lazy"></div>
+      <h3>かばんの花入れ　青白</h3>
+      <p>縫い目まで焼きもの。そのまま飾っても。</p>
+    </article>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <h2>ひとつずつ、ちがう顔。</h2>
+    <p>うつわと同じ作り手が、手仕事で作っています。形も色も少しずつちがうので、気に入った顔を見つけてください。</p>
+  </div>
+</section>
+
+<a class="other" href="./">
+  <div class="wrap">
+    <img src="images/utsuwa-teal.jpg" alt="" width="671" height="850" loading="lazy">
+    <div><strong>毎日の食卓に、うつわを。</strong><span>うつわのページへ</span></div>
+  </div>
+</a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 暁星 GYOSEI</div>
+    <div class="links">
+      <a href="tokushoho.html">特定商取引法に基づく表記</a>
+      <a href="mailto:freemail.service05@gmail.com">お問い合わせ</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
