@@ -11,5 +11,5 @@
 出典: Unsplash (https://unsplash.com) / Unsplash License（商用可・帰属不要）
 
 実物の写真（Tembiさん撮影、2026-12-31）:
-  okimono-*.webp … 置物。背景を切り抜き、明るさと色味を整えたもの
+  scene-*.jpg    … 置物。実物の写真を切り抜いて明るさと色味を整え、背景と影を合成したもの
   utsuwa-*.jpg   … 同じ写真の背景に写っていた器を切り出したもの
