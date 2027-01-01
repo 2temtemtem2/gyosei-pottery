@@ -1,15 +1,18 @@
-次の写真は「仮の写真」です（Unsplash の無料ライセンス素材）。
-お父様の作品写真が用意できたら、同じファイル名で差し替えてください：
+次の写真は「仮の写真」です（Unsplash の無料ライセンス素材）。今のサイトでは使っていません。
   p1-meshiwan.jpg  … 飯碗
   p2-yunomi.jpg    … 湯呑
   p3-kozara.jpg    … 小皿
   p4-mug.jpg       … マグ
   p5-nakabachi.jpg … 中鉢
   p6-oozara.jpg    … 七寸皿
-  hero.jpg         … （今は未使用）
-  about.jpg        … （今は未使用）
+  hero.jpg         … （未使用）
+  about.jpg        … （未使用）
 出典: Unsplash (https://unsplash.com) / Unsplash License（商用可・帰属不要）
 
 実物の写真（Tembiさん撮影、2026-12-31）:
   scene-*.jpg    … 置物。実物の写真を切り抜いて明るさと色味を整え、背景と影を合成したもの
-  utsuwa-*.jpg   … 同じ写真の背景に写っていた器を切り出したもの
+
+実物の写真（Tembiさん撮影、2027-01-01）:
+  awayuki- / akenoumi- / asagiri- / hakumei- / hoshikuzu- / komen- / shingetsu- / yoizora-*.jpg、hero-*.jpg（hero-mug / hero-hachi / hero-wan）、group-awayuki.jpg
+  … うつわ。実物の写真を切り抜いて明るさと色味を整え、背景と影を合成したもの
+  （awayuki-tsutsu.jpg と group-awayuki.jpg の筒カップは、手前の器に隠れていた右端を描き足しています）

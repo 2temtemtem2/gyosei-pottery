@@ -4,12 +4,21 @@ const Stripe = require('stripe');
 
 // 商品マスタ（価格の正本）。新商品はここに1行足すだけ。
 const PRODUCTS = {
-  meshiwan:  { name: '粉引 飯碗',   amount: 3200 },
-  yunomi:    { name: '灰釉 湯呑',   amount: 2400 },
-  kozara:    { name: '刷毛目 小皿', amount: 1800 },
-  mug:       { name: '青磁 マグ',   amount: 3600 },
-  nakabachi: { name: '白磁 中鉢',   amount: 4200 },
-  oozara:    { name: '青磁 七寸皿', amount: 4800 },
+  'akenoumi-hachi': { name: '明けの海 鉢', amount: 5200 },
+  'hakumei-hachi': { name: '薄明 鉢', amount: 4500 },
+  'komen-ame': { name: '湖面 縁広鉢 飴', amount: 4800 },
+  'komen-kuro': { name: '湖面 縁広鉢 黒', amount: 4800 },
+  'hoshikuzu-ao': { name: '星屑 碗 青緑', amount: 4200 },
+  'hoshikuzu-sabi': { name: '星屑 碗 錆', amount: 4200 },
+  'yoizora-tachi': { name: '宵空 マグ', amount: 4200 },
+  'yoizora-maru': { name: '宵空 丸マグ', amount: 4200 },
+  'asagiri-mug': { name: '朝霧 マグ', amount: 3900 },
+  'awayuki-soup': { name: '淡雪 スープカップ', amount: 4200 },
+  'awayuki-tsutsu': { name: '淡雪 筒カップ', amount: 3400 },
+  'awayuki-kodai': { name: '淡雪 高台カップ', amount: 3200 },
+  'awayuki-katakuchi': { name: '淡雪 片口', amount: 4800 },
+  'shingetsu-maru': { name: '新月 ゴブレット 丸', amount: 5500 },
+  'shingetsu-hoso': { name: '新月 ゴブレット 細', amount: 5500 },
 };
 
 const SHIPPING_JPY = 770; // 全国一律送料（あとで調整可）

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>暁星 GYOSEI｜普段使いのうつわ</title>
-<meta name="description" content="暁星（ぎょうせい）の、手仕事でつくる普段使いの器。飯碗、湯呑、小皿、マグ、中鉢、七寸皿と、小さな置物をご紹介しています。">
+<meta name="description" content="暁星（ぎょうせい）の、手仕事でつくる普段使いの器。鉢、碗、マグ、カップ、片口、ゴブレットと、小さな置物をご紹介しています。">
 <meta name="theme-color" content="#111716">
 <link rel="canonical" href="https://gyosei-utsuwa.netlify.app/">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:80px; -webkit-text-size-adjust:100%; background:var(--bg); }
   body { font-family:'Noto Sans JP',sans-serif; color:var(--ink); background:var(--bg); font-weight:400; line-height:1.95; -webkit-font-smoothing:antialiased; }
-  h1, h2, h3, .lead, .other strong, .works-note, .card .desc { word-break:auto-phrase; text-wrap:balance; }
+  h1, h2, h3, h4, .lead, .other strong, .works-note, .handmade, .card .desc { word-break:auto-phrase; text-wrap:balance; }
   a:focus-visible, button:focus-visible { outline:2px solid var(--copper); outline-offset:4px; }
   .wrap { max-width:1320px; margin:0 auto; padding:0 var(--pad); }
   .site-header { position:sticky; top:0; background:rgba(17,23,22,.94); z-index:10; }
@@ -51,12 +51,14 @@
   .works { padding-bottom:120px; }
   .sec-title { font-family:'Shippori Mincho',serif; font-size:clamp(26px,2.6vw,36px); font-weight:500; letter-spacing:.1em; line-height:1.6; }
   .works-note { font-size:14px; color:var(--text); margin-top:6px; }
-  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:64px 28px; margin-top:40px; }
+  .handmade { font-size:15px; color:var(--ink); margin-top:20px; padding-left:18px; border-left:2px solid var(--copper); max-width:44em; }
+  .group { font-family:'Shippori Mincho',serif; font-size:22px; font-weight:500; letter-spacing:.1em; line-height:1.6; margin-top:72px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+  .handmade + div .group:first-child { margin-top:52px; }
+  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:64px 28px; margin-top:28px; }
   .card { display:flex; flex-direction:column; }
   .card .ph { aspect-ratio:4/5; overflow:hidden; background:var(--panel); }
   .card .ph svg, .card .ph img { width:100%; height:100%; display:block; object-fit:cover; }
-  .card .ph.temp img { filter:grayscale(1) contrast(1.08) brightness(.82); }
-  .card h3 { font-family:'Shippori Mincho',serif; font-size:21px; font-weight:500; letter-spacing:.06em; line-height:1.6; margin-top:18px; }
+  .card h4 { font-family:'Shippori Mincho',serif; font-size:21px; font-weight:500; letter-spacing:.06em; line-height:1.6; margin-top:18px; }
   .card .desc { font-size:14px; line-height:1.8; color:var(--sub); margin-top:2px; }
   .card .spec { font-size:13px; line-height:1.8; color:var(--sub); margin-top:4px; }
   .card .buyline { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:auto; padding-top:14px; }
@@ -98,8 +100,10 @@
     .panels img:nth-child(2) { grid-column:1/-1; grid-row:1; }
     .intro { grid-template-columns:1fr; justify-items:start; padding-bottom:80px; } .intro p + p { font-size:15px; }
     .works { padding-bottom:80px; }
-    .row { grid-template-columns:1fr 1fr; gap:44px 14px; margin-top:28px; }
-    .card h3 { font-size:17px; margin-top:12px; } .card .desc { font-size:13px; }
+    .row { grid-template-columns:1fr 1fr; gap:44px 14px; margin-top:20px; }
+    .group { font-size:20px; margin-top:56px; }
+    .card:first-child:nth-last-child(odd) { grid-column:1/-1; } .card:first-child:nth-last-child(odd) .ph { aspect-ratio:1/1; } .card:first-child:nth-last-child(odd) .ph img { object-position:50% 78%; }
+    .card h4 { font-size:17px; margin-top:12px; } .card .desc { font-size:13px; }
     .about .wrap { grid-template-columns:1fr; padding-top:64px; padding-bottom:64px; } .about p { font-size:15px; }
     .info { padding-top:64px; padding-bottom:64px; } .info .grid { grid-template-columns:1fr; gap:24px; }
     .other img { height:180px; }
@@ -139,9 +143,9 @@
 <section class="wrap hero">
   <h1>暁の空を、<br>食卓の器に。</h1>
   <div class="panels">
-    <img src="images/utsuwa-glaze.jpg" alt="鉄色の縁に、青みがかった釉薬が流れる器" width="555" height="1000">
-    <img src="images/utsuwa-teal.jpg" alt="深い青緑の鉢を重ねたところ" width="671" height="850" fetchpriority="high">
-    <img src="images/utsuwa-yellow.jpg" alt="黒い外側と、黄色い内側の鉢" width="564" height="888">
+    <img src="images/hero-mug.jpg" alt="青い釉薬が流れ落ちるマグ" width="800" height="1400">
+    <img src="images/hero-hachi.jpg" alt="真上から見た、青い縁と渦模様の鉢" width="1000" height="1400" fetchpriority="high">
+    <img src="images/hero-wan.jpg" alt="つや消しの黒いゴブレット" width="800" height="1400">
   </div>
 </section>
 
@@ -156,15 +160,14 @@
 <section class="wrap works" id="works">
   <h2 class="sec-title">うつわ</h2>
   <p class="works-note" id="soon-note" hidden>オンラインショップは、ただいま販売準備中です。</p>
-  <!-- ★ 下の商品写真（モノクロ）を実物にすべて差し替えたら、次の1行を消してください -->
-  <p class="works-note">モノクロの商品写真はイメージです。実際の作品の写真に順次差し替えます。</p>
-  <div class="row" id="product-row"></div>
+  <p class="handmade">すべて職人の手作業のため、一点一点、色合いと形がやや異なります。写真と異なる表情も、手仕事の味わいとしてお楽しみください。</p>
+  <div id="product-groups"></div>
   <noscript><p class="works-note">作品の一覧を表示するには、JavaScriptを有効にしてください。</p></noscript>
 </section>
 
 <section class="about" id="about">
   <div class="wrap">
-    <img src="images/utsuwa-checker.jpg" alt="黒と赤茶の市松模様の器" width="501" height="492" loading="lazy">
+    <img src="images/group-awayuki.jpg" alt="白い刷毛目の筒カップ、片口、高台カップ" width="1400" height="1400" loading="lazy">
     <div>
       <h2 class="sec-title">作り手について</h2>
       <p>暁星の器は、ひとつひとつ手仕事で作られています。轆轤（ろくろ）をひき、釉薬をかけ、窯で焼き上げる。同じものはふたつとなく、それぞれに手のあとが残ります。</p>
@@ -209,17 +212,32 @@
      stripe: '' の '' の中に決済リンクURLを貼るだけで買える状態になります。
      例）stripe: 'https://buy.stripe.com/xxxxxxxx'
      =========================================================== */
-  /* ★ temp:true は「仮の写真」（モノクロで表示）。実物の写真を images/ に入れて img を差し替えたら、temp:true を消してください。
-     価格の正本はサーバー関数側（netlify/functions/create-checkout.js）です。id はそちらと一致させます。 */
+  /* ★ 品名と価格は仮です。直すときは、次の3か所を同じ id で必ずそろえてください。
+     このファイル / netlify/functions/create-checkout.js（実際に請求される金額） / pay.html */
   /* spec にサイズや「電子レンジ可」などを書くと、説明文の下に表示されます。空なら何も出ません。
      例）spec:'径12cm × 高さ6cm／電子レンジ可' */
-  const PRODUCTS = [
-    { id:'meshiwan',  name:'粉引 飯碗',   price:'¥3,200', desc:'やさしい白化粧のごはん茶碗', spec:'', temp:true, type:'bowl',      img:'images/p1-meshiwan.jpg'  },
-    { id:'yunomi',    name:'灰釉 湯呑',   price:'¥2,400', desc:'手になじむ普段の湯呑',       spec:'', temp:true, type:'cup',       img:'images/p2-yunomi.jpg'    },
-    { id:'kozara',    name:'刷毛目 小皿', price:'¥1,800', desc:'取り皿にちょうどいい一枚',   spec:'', temp:true, type:'plate',     img:'images/p3-kozara.jpg'    },
-    { id:'mug',       name:'青磁 マグ',   price:'¥3,600', desc:'毎朝のコーヒーに',           spec:'', temp:true, type:'mug',       img:'images/p4-mug.jpg'       },
-    { id:'nakabachi', name:'白磁 中鉢',   price:'¥4,200', desc:'煮物やサラダに映える深鉢',   spec:'', temp:true, type:'deepbowl',  img:'images/p5-nakabachi.jpg' },
-    { id:'oozara',    name:'青磁 七寸皿', price:'¥4,800', desc:'メイン料理を受けとめる大皿', spec:'', temp:true, type:'largeplate',img:'images/p6-oozara.jpg'    },
+  const GROUPS = [
+    { title:'鉢・碗', items:[
+      { id:'akenoumi-hachi', name:'明けの海 鉢', price:'¥5,200', desc:'白い見込みに、青い釉薬が波のように流れる鉢', spec:'', type:'deepbowl', img:'images/akenoumi-hachi.jpg' },
+      { id:'hakumei-hachi', name:'薄明 鉢', price:'¥4,500', desc:'明け方の空のような、淡い青と砂色の鉢', spec:'', type:'deepbowl', img:'images/hakumei-hachi.jpg' },
+      { id:'komen-ame', name:'湖面 縁広鉢 飴', price:'¥4,800', desc:'飴色の縁が、水色の見込みを囲む広口の鉢', spec:'', type:'deepbowl', img:'images/komen-ame.jpg' },
+      { id:'komen-kuro', name:'湖面 縁広鉢 黒', price:'¥4,800', desc:'黒い縁に、さざ波のような渦が浮かぶ広口の鉢', spec:'', type:'deepbowl', img:'images/komen-kuro.jpg' },
+      { id:'hoshikuzu-ao', name:'星屑 碗 青緑', price:'¥4,200', desc:'青緑の地に、細かな粒が星のように散る碗', spec:'', type:'bowl', img:'images/hoshikuzu-ao.jpg' },
+      { id:'hoshikuzu-sabi', name:'星屑 碗 錆', price:'¥4,200', desc:'錆色と青が混ざり合う、ざらりとした肌の碗', spec:'', type:'bowl', img:'images/hoshikuzu-sabi.jpg' },
+    ]},
+    { title:'マグ・カップ', items:[
+      { id:'yoizora-tachi', name:'宵空 マグ', price:'¥4,200', desc:'夜空のような青が流れ落ちる、ふくらみのあるマグ', spec:'', type:'mug', img:'images/yoizora-tachi.jpg' },
+      { id:'yoizora-maru', name:'宵空 丸マグ', price:'¥4,200', desc:'同じ青をまとった、背の低い広口のマグ', spec:'', type:'mug', img:'images/yoizora-maru.jpg' },
+      { id:'asagiri-mug', name:'朝霧 マグ', price:'¥3,900', desc:'白い刷毛あとが残る外側と、青緑の内側のマグ', spec:'', type:'mug', img:'images/asagiri-mug.jpg' },
+      { id:'awayuki-soup', name:'淡雪 スープカップ', price:'¥4,200', desc:'持ち手のついた、口の広い大ぶりのカップ', spec:'', type:'mug', img:'images/awayuki-soup.jpg' },
+      { id:'awayuki-tsutsu', name:'淡雪 筒カップ', price:'¥3,400', desc:'高台の切り込みが目をひく、持ち手のないカップ', spec:'', type:'cup', img:'images/awayuki-tsutsu.jpg' },
+      { id:'awayuki-kodai', name:'淡雪 高台カップ', price:'¥3,200', desc:'丸い胴を高台が支える、手で包みたくなるカップ', spec:'', type:'cup', img:'images/awayuki-kodai.jpg' },
+    ]},
+    { title:'酒器', items:[
+      { id:'awayuki-katakuchi', name:'淡雪 片口', price:'¥4,800', desc:'淡い水色の内側に、小さな注ぎ口のついた片口', spec:'', type:'deepbowl', img:'images/awayuki-katakuchi.jpg' },
+      { id:'shingetsu-maru', name:'新月 ゴブレット 丸', price:'¥5,500', desc:'つや消しの黒に、素地の縁取りがのぞく丸い杯', spec:'', type:'cup', img:'images/shingetsu-maru.jpg' },
+      { id:'shingetsu-hoso', name:'新月 ゴブレット 細', price:'¥5,500', desc:'すらりと背の高い、黒い脚付きの杯', spec:'', type:'cup', img:'images/shingetsu-hoso.jpg' },
+    ]},
   ];
 
   /* 青磁の器イラスト（写真が用意できたら data-img に画像URLを入れて差し替え可） */
@@ -310,21 +328,25 @@
   // 画像（写真）を優先し、無い場合は青磁イラストにフォールバック
   function media(p){
     if(p.img){
-      return '<img src="'+p.img+'" alt="'+p.name+'" width="900" height="1100" loading="lazy" '+
+      return '<img src="'+p.img+'" alt="'+p.name+'" width="1000" height="1250" loading="lazy" '+
              'onerror="this.parentNode.innerHTML=window.__vessel(\''+p.type+'\')">';
     }
     return vesselSVG(p.type);
   }
   window.__vessel = vesselSVG; // フォールバック用
 
-  // 商品カードを描画
-  const row = document.getElementById('product-row');
-  PRODUCTS.forEach(p=>{
+  // 種類ごとに見出しを付けて、商品カードを描画
+  const groups = document.getElementById('product-groups');
+  GROUPS.forEach(g=>{
+   const h = document.createElement('h3'); h.className = 'group'; h.textContent = g.title;
+   const row = document.createElement('div'); row.className = 'row';
+   groups.append(h, row);
+   g.items.forEach(p=>{
     const el = document.createElement('article');
     el.className = 'card';
     el.innerHTML =
-      '<div class="ph'+(p.temp ? ' temp' : '')+'">'+media(p)+'</div>'+
-      '<h3 id="name-'+p.id+'">'+p.name+'</h3>'+
+      '<div class="ph">'+media(p)+'</div>'+
+      '<h4 id="name-'+p.id+'">'+p.name+'</h4>'+
       '<p class="desc">'+p.desc+'</p>'+
       (p.spec ? '<p class="spec">'+p.spec+'</p>' : '')+
       '<div class="buyline"><span class="price">'+p.price+'<small>税込</small></span>'+
@@ -333,6 +355,7 @@
     const btn = el.querySelector('.buy');
     btn.addEventListener('click',()=>buy(p, btn, el.querySelector('.msg')));
     row.appendChild(el);
+   });
   });
 
   // 決済の準備ができているかをサーバーに確認し、ボタンの表示を切り替える。
