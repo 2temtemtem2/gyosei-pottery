@@ -57,6 +57,7 @@
   .works { padding-bottom:120px; }
   .sec-title { font-family:'Shippori Mincho',serif; font-size:clamp(26px,2.6vw,36px); font-weight:500; letter-spacing:.1em; line-height:1.6; }
   .works-note { font-size:14px; color:var(--text); margin-top:6px; }
+  .works-note a { color:inherit; text-underline-offset:4px; }
   .handmade { font-size:15px; color:var(--ink); margin-top:20px; padding-left:18px; border-left:2px solid var(--copper); max-width:44em; }
   .group { font-family:'Shippori Mincho',serif; font-size:22px; font-weight:500; letter-spacing:.1em; line-height:1.6; margin-top:72px; padding-bottom:10px; border-bottom:1px solid var(--line); }
   .handmade + div .group:first-child { margin-top:52px; }
@@ -68,18 +69,21 @@
   .ph .strip::-webkit-scrollbar { display:none; }
   .card .ph .strip img { flex:0 0 100%; scroll-snap-align:start; }
   .thumbs { display:flex; gap:8px; margin-top:8px; }
-  .thumbs button { width:48px; height:60px; padding:0; border:1px solid transparent; background:none; cursor:pointer; opacity:.6; }
+  .thumbs button { flex:0 1 48px; min-width:0; aspect-ratio:4/5; padding:0; border:1px solid transparent; background:none; cursor:pointer; opacity:.6; }
   .thumbs button[aria-current] { border-color:var(--copper); opacity:1; }
   .thumbs button:hover { opacity:1; }
   .thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
   .card h4 { font-family:'Shippori Mincho',serif; font-size:21px; font-weight:500; letter-spacing:.06em; line-height:1.6; margin-top:18px; }
   .card .desc { font-size:14px; line-height:1.8; color:var(--sub); margin-top:2px; }
   .card .spec { font-size:13px; line-height:1.8; color:var(--sub); margin-top:4px; }
+  .card .spec span { display:inline-block; margin-right:1em; }
   .card .buyline { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:auto; padding-top:14px; }
   .card .price { font-size:17px; font-weight:500; white-space:nowrap; }
   .card .price small { font-size:12px; font-weight:400; color:var(--sub); margin-left:4px; }
   .buy { font-size:14px; letter-spacing:.08em; color:#1a120c; font-weight:500; background:var(--copper); min-height:44px; padding:8px 24px; border:1px solid var(--copper); cursor:pointer; font-family:inherit; white-space:nowrap; transition:background .2s; }
   .buy:hover { background:#e8aa7a; }
+  .order { display:inline-block; align-self:flex-start; font-size:13px; color:var(--text); text-underline-offset:4px; padding:10px 0; }
+  .order:hover { color:var(--ink); }
   .buy:disabled { background:transparent; color:var(--sub); font-weight:400; border-color:var(--line); cursor:default; }
   .about { background:var(--panel); }
   .about .wrap { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(32px,6vw,96px); align-items:center; padding-top:96px; padding-bottom:96px; }
@@ -148,7 +152,7 @@
     .panels img:nth-child(2) { grid-column:1/-1; grid-row:1; }
     .intro { grid-template-columns:1fr; justify-items:start; padding-bottom:80px; } .intro p + p { font-size:15px; }
     .works { padding-bottom:80px; }
-    .row { grid-template-columns:1fr 1fr; gap:44px 14px; margin-top:20px; }
+    .row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px 14px; margin-top:20px; }
     .group { font-size:20px; margin-top:56px; }
     .card:first-child:nth-last-child(odd) { grid-column:1/-1; } .card:first-child:nth-last-child(odd) .ph { aspect-ratio:1/1; } .card:first-child:nth-last-child(odd) .ph img { object-position:50% 78%; }
     .card h4 { font-size:17px; margin-top:12px; } .card .desc { font-size:13px; }
@@ -211,6 +215,7 @@
   <h2 class="sec-title">手作りのうつわ</h2>
   <p class="works-note" id="soon-note" hidden>オンラインショップは、ただいま販売準備中です。</p>
   <p class="handmade">すべて職人の手作業のため、一点一点、色合いと形がやや異なります。大きさにも多少の個体差があります。写真と異なる表情も、手仕事の味わいとしてお楽しみください。</p>
+  <p class="works-note">どの器も受注生産を承ります。在庫より多くほしいときや、売り切れのときは、<a href="#order">受注生産のご案内</a>をご覧ください。</p>
   <div id="product-groups"></div>
   <noscript><p class="works-note">作品の一覧を表示するには、JavaScriptを有効にしてください。</p></noscript>
 </section>
@@ -232,6 +237,7 @@
   <div class="grid">
     <div><h3>配送について</h3><p>ご注文から3〜5営業日以内に発送します。割れ物のため、緩衝材で丁寧に梱包してお届けします。</p></div>
     <div><h3>送料</h3><p>全国一律 ¥770<br>1回のご注文につき、何点でも同じです。</p></div>
+    <div id="order"><h3>受注生産</h3><p>どの器も、ご注文をいただいてからお作りできます。器の名前と数をメールでお知らせください。価格とお届け時期をご案内し、ご了承をいただいてから制作します。</p></div>
     <div><h3>お支払い</h3><p>クレジットカード（Stripe決済）。カード情報は当店に保存されません。</p></div>
     <div><h3>返品・交換</h3><p>破損・不良品は、到着後3日以内にご連絡ください。くわしくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご覧ください。</p></div>
     <div><h3>お問い合わせ</h3><p><a href="mailto:gyosei.utsuwa@gmail.com">gyosei.utsuwa@gmail.com</a></p></div>
@@ -361,6 +367,10 @@
   }
 
   const CONTACT = 'gyosei.utsuwa@gmail.com';
+
+  // 受注生産の相談メール（件名と書く項目を入れておく）
+  const orderMail = p => 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('受注生産の相談：' + p.name) +
+    '&body=' + encodeURIComponent('器の名前：' + p.name + '\n数：\nご希望の時期：\nお名前：\n\nそのほかのご希望：\n');
 
   const SHIPPING = 770; // 表示用。請求額の正本は netlify/lib/products.js
   const CART_KEY = 'gyosei-cart';
@@ -515,9 +525,10 @@
       (p.more ? '<div class="thumbs">'+[p.img, ...p.more].map((src, i) => '<button type="button" aria-label="'+p.name+'の写真'+(i+1)+'"'+(i ? '' : ' aria-current="true"')+'><img src="'+src+'" alt="" loading="lazy"></button>').join('')+'</div>' : '')+
       '<h4 id="name-'+p.id+'">'+p.name+'</h4>'+
       '<p class="desc">'+p.desc+'</p>'+
-      (p.spec ? '<p class="spec">'+p.spec+'</p>' : '')+
+      (p.spec ? '<p class="spec">'+p.spec.split('／').map(x => '<span>'+x+'</span>').join('')+'</p>' : '')+
       '<div class="buyline"><span class="price">'+p.price+'<small>税込</small></span>'+
-      '<button class="buy" type="button" data-id="'+p.id+'" id="buy-'+p.id+'" aria-labelledby="name-'+p.id+' buy-'+p.id+'">カートに入れる</button></div>';
+      '<button class="buy" type="button" data-id="'+p.id+'" id="buy-'+p.id+'" aria-labelledby="name-'+p.id+' buy-'+p.id+'">カートに入れる</button></div>'+
+      '<a class="order" aria-label="'+p.name+'の受注生産を相談する" href="'+orderMail(p)+'">受注生産を相談する</a>';
     el.querySelector('.buy').addEventListener('click', () => onCard(p));
     if (p.more) {
       const strip = el.querySelector('.strip'), thumbs = [...el.querySelectorAll('.thumbs button')];
