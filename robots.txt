@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gyosei-utsuwa.netlify.app/sitemap.xml
