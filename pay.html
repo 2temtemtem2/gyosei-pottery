@@ -37,6 +37,11 @@
       <p>もうしばらくお待ちください。<br>オンラインショップはまもなくオープンします。</p>
       <a class="back" href="index.html">← 暁星のトップへ</a>
     </div>
+    <div id="sold" class="hidden">
+      <h1>売り切れました</h1>
+      <p>申し訳ありません。この器は、ただいま在庫がありません。</p>
+      <a class="back" href="index.html">← ほかの器を見る</a>
+    </div>
     <div id="err" class="hidden">
       <h1>うまく進めませんでした</h1>
       <p>お手数ですが、もう一度お試しください。</p>
@@ -65,7 +70,7 @@
     'shingetsu-hoso': { name:'新月 ゴブレット 細', price:'¥5,500' },
   };
   const id = new URLSearchParams(location.search).get('item');
-  const show = (elId) => { ['loading','soon','err'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(elId).classList.remove('hidden'); };
+  const show = (elId) => { ['loading','soon','sold','err'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(elId).classList.remove('hidden'); };
 
   const info = INFO[id];
   if (info) { document.getElementById('pname').textContent = info.name; document.getElementById('pprice').textContent = info.price; }
@@ -79,6 +84,7 @@
       });
       if (res.status === 503) { show('soon'); return; }      // Stripe未設定
       const data = await res.json();
+      if (res.status === 409) { show('sold'); return; }      // 売り切れ
       if (data.url) { location.href = data.url; return; }    // Stripe決済ページへ
       show('err');
     } catch (e) { show('err'); }

@@ -73,8 +73,6 @@
   .buy { font-size:14px; letter-spacing:.08em; color:#1a120c; font-weight:500; background:var(--copper); min-height:44px; padding:8px 24px; border:1px solid var(--copper); cursor:pointer; font-family:inherit; white-space:nowrap; transition:background .2s; }
   .buy:hover { background:#e8aa7a; }
   .buy:disabled { background:transparent; color:var(--sub); font-weight:400; border-color:var(--line); cursor:default; }
-  .card .msg { font-size:13px; line-height:1.7; color:#f3b08e; }
-  .card .msg:not(:empty) { margin-top:10px; }
   .about { background:var(--panel); }
   .about .wrap { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(32px,6vw,96px); align-items:center; padding-top:96px; padding-bottom:96px; }
   .about img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block; }
@@ -94,11 +92,47 @@
   footer .links { display:flex; flex-wrap:wrap; gap:0 28px; }
   footer a { color:var(--sub); text-decoration:none; padding:10px 0; }
   footer a:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+  .buy.in { background:transparent; color:var(--ink); }
+  .buy.in:hover { background:var(--panel); }
+  .cart-open { font:inherit; font-size:14px; letter-spacing:.08em; color:var(--ink); background:none; border:1px solid var(--line); min-height:44px; padding:0 16px; cursor:pointer; white-space:nowrap; }
+  .cart-open[hidden] { display:none; }
+  .cart-open:hover { border-color:var(--copper); }
+  .cart-open .count:not(:empty) { display:inline-block; min-width:22px; margin-left:8px; padding:0 6px; border-radius:11px; background:var(--copper); color:#1a120c; font-size:13px; font-weight:500; line-height:22px; letter-spacing:0; text-align:center; }
+  .cart { position:fixed; inset:0 0 0 auto; width:min(460px,100vw); height:100vh; height:100dvh; max-width:none; max-height:none; border:0; background:var(--panel); color:var(--ink); }
+  .cart[open] { display:flex; flex-direction:column; }
+  .cart::backdrop { background:rgba(5,8,8,.66); }
+  .cart-head { display:flex; justify-content:space-between; align-items:center; padding:16px 16px 12px 24px; border-bottom:1px solid var(--line); }
+  .cart-head h2 { font-family:'Shippori Mincho',serif; font-size:22px; font-weight:500; letter-spacing:.1em; }
+  .cart button { font:inherit; color:inherit; cursor:pointer; }
+  .cart .close { font-size:14px; background:none; border:0; min-height:44px; padding:0 12px; color:var(--text); }
+  .cart-list { list-style:none; flex:1; min-height:0; overflow-y:auto; padding:0 24px; }
+  .cart-list li { display:grid; grid-template-columns:76px 1fr auto; gap:4px 16px; align-items:start; padding:20px 0; border-bottom:1px solid var(--line); }
+  .cart-list img { width:76px; height:95px; object-fit:cover; display:block; grid-row:1/3; }
+  .cart-list .n { font-family:'Shippori Mincho',serif; font-size:17px; line-height:1.6; }
+  .cart-list .p { font-size:15px; white-space:nowrap; }
+  .cart-list .ctl { grid-column:2/4; display:flex; align-items:center; justify-content:space-between; }
+  .qty { display:flex; align-items:center; border:1px solid var(--line); }
+  .qty button { width:44px; height:44px; background:none; border:0; font-size:18px; }
+  .qty button:disabled { color:#5c6965; cursor:default; }
+  .qty span { min-width:24px; text-align:center; font-size:15px; }
+  .cart .remove { background:none; border:0; min-height:44px; padding:0 4px; font-size:13px; color:var(--sub); text-decoration:underline; text-underline-offset:4px; }
+  .cart-empty { flex:1; padding:48px 24px; color:var(--text); font-size:15px; }
+  .cart-foot { padding:16px 24px 24px; border-top:1px solid var(--line); }
+  .cart-foot dl { display:grid; grid-template-columns:1fr auto; font-size:14px; color:var(--text); }
+  .cart-foot dd { text-align:right; }
+  .cart-foot .total { font-size:18px; font-weight:500; color:var(--ink); margin-top:4px; }
+  .cart .pay { width:100%; margin-top:14px; min-height:52px; font-size:15px; color:#1a120c; }
+  .cart .pay:disabled { color:var(--sub); }
+  .cart-msg { font-size:13px; line-height:1.7; color:#f3b08e; }
+  .cart-msg:not(:empty) { margin-top:12px; }
+  .cart [hidden] { display:none; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   @media(max-width:820px){
     html { scroll-padding-top:68px; }
-    .site-header .wrap { gap:20px; padding-top:8px; padding-bottom:8px; }
+    .cart-open { padding:0 10px; font-size:13px; } .cart-open .count:not(:empty) { margin-left:6px; }
+    .site-header .wrap { gap:16px; padding-top:8px; padding-bottom:8px; }
     .logo { font-size:22px; letter-spacing:.2em; }
-    nav { justify-content:flex-end; } nav > a { display:none; } .pages { margin:0; gap:22px; }
+    nav { justify-content:flex-end; } nav > a { display:none; } .pages { margin:0; gap:16px; }
     .hero { gap:18px; padding-top:12px; padding-bottom:40px; }
     .hero h1 { font-size:clamp(30px,9vw,44px); line-height:1.5; letter-spacing:.08em; height:440px; }
     .panels { grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1.3fr) minmax(0,1fr); gap:8px; height:440px; }
@@ -114,6 +148,7 @@
     .info { padding-top:64px; padding-bottom:64px; } .info .grid { grid-template-columns:1fr; gap:24px; }
     .other img { height:180px; }
   }
+  @media(max-width:360px){ .site-header .wrap { gap:10px; padding-left:14px; padding-right:14px; } .cart-open { padding:0 8px; letter-spacing:0; } .pages { gap:12px; } .logo { letter-spacing:.1em; } }
   @media(max-width:520px){ .card .buyline { flex-direction:column; align-items:stretch; } .buy { width:100%; padding:8px; } }
   @media(prefers-reduced-motion:reduce){ html { scroll-behavior:auto; } .buy { transition:none; } }
 </style>
@@ -142,6 +177,7 @@
       <a href="#about">作り手</a>
       <a href="#info">ご購入案内</a>
     </nav>
+    <button class="cart-open" type="button" id="cart-open" hidden>カート<span class="count" id="cart-count"></span></button>
   </div>
 </header>
 
@@ -187,7 +223,7 @@
   <h2 class="sec-title">ご購入案内</h2>
   <div class="grid">
     <div><h3>配送について</h3><p>ご注文から3〜5営業日以内に発送します。割れ物のため、緩衝材で丁寧に梱包してお届けします。</p></div>
-    <div><h3>送料</h3><p>全国一律 ¥770</p></div>
+    <div><h3>送料</h3><p>全国一律 ¥770<br>1回のご注文につき、何点でも同じです。</p></div>
     <div><h3>お支払い</h3><p>クレジットカード（Stripe決済）。カード情報は当店に保存されません。</p></div>
     <div><h3>返品・交換</h3><p>破損・不良品は、到着後3日以内にご連絡ください。くわしくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご覧ください。</p></div>
     <div><h3>お問い合わせ</h3><p><a href="mailto:gyosei.utsuwa@gmail.com">gyosei.utsuwa@gmail.com</a></p></div>
@@ -202,6 +238,22 @@
 </a>
 </main>
 
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart-head"><h2 id="cart-title">カート</h2><button class="close" type="button" id="cart-close">閉じる</button></div>
+  <p class="cart-empty" id="cart-empty">カートにはまだ何も入っていません。</p>
+  <ul class="cart-list" id="cart-list"></ul>
+  <div class="cart-foot" id="cart-foot">
+    <dl>
+      <dt>小計（<span id="cart-pieces"></span>点）</dt><dd id="cart-sub"></dd>
+      <dt>送料（全国一律）</dt><dd id="cart-ship"></dd>
+      <dt class="total">合計（税込）</dt><dd class="total" id="cart-total"></dd>
+    </dl>
+    <p class="cart-msg" id="cart-msg" role="alert"></p>
+    <button class="buy pay" type="button" id="cart-pay">お支払いへ進む</button>
+  </div>
+</dialog>
+<p class="sr" id="cart-live" role="status"></p>
+
 <footer>
   <div class="wrap">
     <div>© 暁星 GYOSEI</div>
@@ -214,10 +266,10 @@
 
 <script>
   /* ===========================================================
-     商品リスト（表示用）。決済ページは購入ボタンから自動で作られます。
+     商品リスト（表示用）。決済ページはカートから自動で作られます。
      =========================================================== */
   /* ★ 品名と価格は仮です。直すときは、次の3か所を同じ id で必ずそろえてください。
-     このファイル / netlify/functions/create-checkout.js（実際に請求される金額） / pay.html */
+     このファイル / netlify/lib/products.js（実際に請求される金額と在庫） / pay.html */
   /* spec にサイズや「電子レンジ可」などを書くと、説明文の下に表示されます。空なら何も出ません。
      例）spec:'径12cm × 高さ6cm／電子レンジ可' */
   const GROUPS = [
@@ -301,33 +353,130 @@
 
   const CONTACT = 'gyosei.utsuwa@gmail.com';
 
-  async function buy(p, btn, msg){
+  const SHIPPING = 770; // 表示用。請求額の正本は netlify/lib/products.js
+  const CART_KEY = 'gyosei-cart';
+  const ITEMS = Object.fromEntries(GROUPS.flatMap(g => g.items).map(p => [p.id, p]));
+  const $ = id => document.getElementById(id);
+  const yen = n => '¥' + n.toLocaleString('ja-JP');
+  const amount = p => Number(p.price.replace(/[^0-9]/g, ''));
+
+  let shopOpen = true;
+  let stock = null; // 商品ごとの販売できる数。サーバーから届くまでは null
+  const limit = id => stock ? (stock[id] || 0) : 1;
+
+  // カートの中身 { id: 数量 }。この端末のブラウザに保存し、次に開いたときも残す
+  let cart = {};
+  function loadCart(){
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch (e) {}
+    cart = {};
+    Object.keys(saved).forEach(id => {
+      if (Object.hasOwn(ITEMS, id) && Number.isInteger(saved[id]) && saved[id] > 0) cart[id] = saved[id];
+    });
+  }
+  function setQty(id, n){
+    if (n > 0) cart[id] = n; else delete cart[id];
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+    render();
+  }
+  // 在庫より多く入っていたら減らす。減らした器の名前を返す
+  function fitToStock(){
+    const cut = Object.keys(cart).filter(id => cart[id] > limit(id));
+    cut.forEach(id => setQty(id, limit(id)));
+    return cut.map(id => ITEMS[id].name);
+  }
+  const cutText = names => '在庫が足りないため、数を減らしました：' + names.join('、');
+
+  function render(){
+    const ids = Object.keys(cart);
+    const pieces = ids.reduce((n, id) => n + cart[id], 0);
+    const sub = ids.reduce((n, id) => n + cart[id] * amount(ITEMS[id]), 0);
+
+    document.querySelectorAll('.card .buy').forEach(b => {
+      const n = cart[b.dataset.id] || 0;
+      const sold = stock && limit(b.dataset.id) < 1;
+      b.disabled = !shopOpen || sold;
+      b.classList.toggle('in', shopOpen && !sold && n > 0);
+      b.textContent = !shopOpen ? '販売準備中' : sold ? '売り切れ' : n ? 'カートを見る' : 'カートに入れる';
+    });
+    $('soon-note').hidden = shopOpen;
+    $('cart-open').hidden = !shopOpen;
+    $('cart-count').textContent = pieces || '';
+    $('cart-open').setAttribute('aria-label', 'カートを見る（' + pieces + '点）');
+
+    $('cart-empty').hidden = pieces > 0;
+    $('cart-list').hidden = $('cart-foot').hidden = pieces === 0;
+    $('cart-list').innerHTML = ids.map(id => {
+      const p = ITEMS[id], n = cart[id];
+      const b = (act, label, text, off) => '<button type="button" data-id="'+id+'" data-act="'+act+'" aria-label="'+p.name+label+'"'+(off ? ' disabled' : '')+'>'+text+'</button>';
+      return '<li><img src="'+p.img+'" alt="" width="76" height="95"><span class="n">'+p.name+'</span><span class="p">'+yen(n * amount(p))+'</span>'+
+        '<div class="ctl"><div class="qty">'+b('minus', 'を1つ減らす', '−', n < 2)+'<span>'+n+'</span>'+b('plus', 'を1つ増やす', '＋', n >= limit(id))+'</div>'+
+        b('remove', 'をカートから外す', '削除', false).replace('<button', '<button class="remove"')+'</div></li>';
+    }).join('');
+    $('cart-pieces').textContent = pieces;
+    $('cart-sub').textContent = yen(sub);
+    $('cart-ship').textContent = yen(SHIPPING);
+    $('cart-total').textContent = yen(sub + SHIPPING);
+  }
+
+  function openCart(){ if (shopOpen && !$('cart').open) $('cart').showModal(); }
+
+  // カードのボタン: 入っていなければ1つ入れ、入っていればカートを開く
+  function onCard(p){
+    if (cart[p.id]) { openCart(); return; }
+    $('cart-msg').textContent = '';
+    setQty(p.id, 1);
+    $('cart-live').textContent = p.name + 'をカートに入れました';
+  }
+
+  $('cart-open').addEventListener('click', openCart);
+  $('cart-close').addEventListener('click', () => $('cart').close());
+  $('cart').addEventListener('click', e => { if (e.target === $('cart')) $('cart').close(); }); // 外側を押したら閉じる
+  $('cart-list').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const { id, act } = b.dataset;
+    $('cart-msg').textContent = '';
+    setQty(id, act === 'remove' ? 0 : cart[id] + (act === 'plus' ? 1 : -1));
+    // 描き直しでボタンが入れ替わるので、キーボード操作の位置を戻す
+    const same = $('cart-list').querySelector('[data-id="'+id+'"][data-act="'+act+'"]:not(:disabled)') || $('cart-list').querySelector('[data-id="'+id+'"]:not(:disabled)');
+    (same || $('cart-close')).focus();
+  });
+
+  async function loadStatus(){
+    const res = await fetch('/.netlify/functions/shop-status');
+    if (!res.ok) return;
+    const data = await res.json();
+    shopOpen = data.open === true;
+    stock = data.stock || null;
+    if (!shopOpen && $('cart').open) $('cart').close();
+    render();
+  }
+
+  $('cart-pay').addEventListener('click', async () => {
+    const btn = $('cart-pay'), msg = $('cart-msg');
     msg.textContent = '';
     btn.disabled = true; btn.textContent = '決済ページへ移動中';
     try {
       const res = await fetch('/.netlify/functions/create-checkout', {
         method:'POST',
         headers:{ 'Content-Type':'application/json' },
-        body: JSON.stringify({ id: p.id }),
+        body: JSON.stringify({ items: Object.entries(cart).map(([id, qty]) => ({ id, qty })) }),
       });
-      if (res.status === 503) { setShop(false); return; } // Stripe未設定
       const data = await res.json();
       if (data.url) { window.location.href = data.url; return; } // Stripe決済ページへ
-      throw new Error(data.error || 'unknown');
+      if (res.status === 503) { await loadStatus(); }            // Stripe未設定
+      else if (res.status === 409) {                             // 在庫が足りない
+        await loadStatus();
+        const cut = fitToStock();
+        msg.textContent = cut.length ? cutText(cut) : '在庫が変わりました。もう一度お試しください。';
+        if (!Object.keys(cart).length) $('cart-empty').textContent = '申し訳ありません。お選びの器は売り切れました。';
+      }
+      else throw new Error(data.error || 'unknown');
     } catch (e) {
       msg.textContent = '決済ページを開けませんでした。時間をおいてもう一度お試しいただくか、' + CONTACT + ' までご連絡ください。';
-      setButton(btn, true);
     }
-  }
-
-  function setButton(btn, open){
-    btn.disabled = !open;
-    btn.textContent = open ? '購入する' : '販売準備中';
-  }
-  function setShop(open){
-    document.querySelectorAll('.buy').forEach(b => setButton(b, open));
-    document.getElementById('soon-note').hidden = open;
-  }
+    btn.disabled = false; btn.textContent = 'お支払いへ進む';
+  });
 
   // 画像（写真）を優先し、無い場合は青磁イラストにフォールバック
   function media(p){
@@ -354,20 +503,26 @@
       '<p class="desc">'+p.desc+'</p>'+
       (p.spec ? '<p class="spec">'+p.spec+'</p>' : '')+
       '<div class="buyline"><span class="price">'+p.price+'<small>税込</small></span>'+
-      '<button class="buy" type="button" id="buy-'+p.id+'" aria-labelledby="name-'+p.id+' buy-'+p.id+'">購入する</button></div>'+
-      '<p class="msg" role="alert"></p>';
-    const btn = el.querySelector('.buy');
-    btn.addEventListener('click',()=>buy(p, btn, el.querySelector('.msg')));
+      '<button class="buy" type="button" data-id="'+p.id+'" id="buy-'+p.id+'" aria-labelledby="name-'+p.id+' buy-'+p.id+'">カートに入れる</button></div>';
+    el.querySelector('.buy').addEventListener('click', () => onCard(p));
     row.appendChild(el);
    });
   });
 
-  // 決済の準備ができているかをサーバーに確認し、ボタンの表示を切り替える。
-  // 確認に失敗したときは「購入する」のままにする（販売中に誤って閉じないため）。
-  fetch('/.netlify/functions/shop-status')
-    .then(res => res.ok ? res.json() : null)
-    .then(data => { if (data) setShop(data.open === true); })
-    .catch(() => {});
+  loadCart();
+  render();
+
+  // 決済の準備と在庫をサーバーに確認し、ボタンの表示を切り替える。
+  // 確認に失敗したときは「カートに入れる」のままにする（販売中に誤って閉じないため）。
+  loadStatus().catch(() => {}).then(() => {
+    const cut = stock ? fitToStock() : [];
+    if (cut.length) $('cart-msg').textContent = cutText(cut);
+    // 決済ページで「戻る」を押したときは /#cart に来るので、カートを開く
+    if (location.hash === '#cart') { history.replaceState(null, '', location.pathname); if (Object.keys(cart).length) openCart(); }
+  });
+
+  // 別のタブでカートを変えたり、支払いが済んだりしたら合わせる
+  window.addEventListener('storage', e => { if (e.key === CART_KEY || e.key === null) { loadCart(); render(); } });
 
   // bfcache（決済ページから「戻る」）で復元されたとき、ボタンが「移動中」のまま残らないようにする
   window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
