@@ -1,8 +1,8 @@
 // 商品マスタ（実際に請求される金額と在庫の正本）。新商品はここに1行足し、index.html にも同じ id で足す。
-// stock は販売できる数。0 にすると「売り切れ」と表示され、買えなくなる。★ 今の 3 は仮の数
+// stock は販売できる数。0 にすると「売り切れ」と表示され、買えなくなる。★ 在庫を確認していないものは仮に 3
 // 注意: 売れても自動では減らない。売れたら、ここの数を直して公開し直す
 const PRODUCTS = {
-  'akenoumi-hachi': { name: '明けの海 鉢', amount: 5200, stock: 3 },
+  'akenoumi-hachi': { name: '明けの海 鉢', amount: 5200, stock: 4 },
   'hakumei-hachi': { name: '薄明 鉢', amount: 4500, stock: 3 },
   'komen-ame': { name: '湖面 縁広鉢 飴', amount: 4800, stock: 3 },
   'komen-kuro': { name: '湖面 縁広鉢 黒', amount: 4800, stock: 3 },

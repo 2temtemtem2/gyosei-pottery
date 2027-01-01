@@ -64,6 +64,14 @@
   .card { display:flex; flex-direction:column; }
   .card .ph { aspect-ratio:4/5; overflow:hidden; background:var(--panel); }
   .card .ph svg, .card .ph img { width:100%; height:100%; display:block; object-fit:cover; }
+  .ph .strip { display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .ph .strip::-webkit-scrollbar { display:none; }
+  .card .ph .strip img { flex:0 0 100%; scroll-snap-align:start; }
+  .thumbs { display:flex; gap:8px; margin-top:8px; }
+  .thumbs button { width:48px; height:60px; padding:0; border:1px solid transparent; background:none; cursor:pointer; opacity:.6; }
+  .thumbs button[aria-current] { border-color:var(--copper); opacity:1; }
+  .thumbs button:hover { opacity:1; }
+  .thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
   .card h4 { font-family:'Shippori Mincho',serif; font-size:21px; font-weight:500; letter-spacing:.06em; line-height:1.6; margin-top:18px; }
   .card .desc { font-size:14px; line-height:1.8; color:var(--sub); margin-top:2px; }
   .card .spec { font-size:13px; line-height:1.8; color:var(--sub); margin-top:4px; }
@@ -202,7 +210,7 @@
 <section class="wrap works" id="works">
   <h2 class="sec-title">手作りのうつわ</h2>
   <p class="works-note" id="soon-note" hidden>オンラインショップは、ただいま販売準備中です。</p>
-  <p class="handmade">すべて職人の手作業のため、一点一点、色合いと形がやや異なります。写真と異なる表情も、手仕事の味わいとしてお楽しみください。</p>
+  <p class="handmade">すべて職人の手作業のため、一点一点、色合いと形がやや異なります。大きさにも多少の個体差があります。写真と異なる表情も、手仕事の味わいとしてお楽しみください。</p>
   <div id="product-groups"></div>
   <noscript><p class="works-note">作品の一覧を表示するには、JavaScriptを有効にしてください。</p></noscript>
 </section>
@@ -271,28 +279,29 @@
   /* ★ 品名と価格は仮です。直すときは、次の3か所を同じ id で必ずそろえてください。
      このファイル / netlify/lib/products.js（実際に請求される金額と在庫） / pay.html */
   /* spec にサイズや「電子レンジ可」などを書くと、説明文の下に表示されます。空なら何も出ません。
+     写真が2枚以上あるときは、2枚目からを more:['images/….jpg'] に並べます。
      例）spec:'径12cm × 高さ6cm／電子レンジ可' */
   const GROUPS = [
     { title:'鉢・碗', items:[
-      { id:'akenoumi-hachi', name:'明けの海 鉢', price:'¥5,200', desc:'白い見込みに、青い釉薬が波のように流れる鉢', spec:'', type:'deepbowl', img:'images/akenoumi-hachi.jpg' },
-      { id:'hakumei-hachi', name:'薄明 鉢', price:'¥4,500', desc:'明け方の空のような、淡い青と砂色の鉢', spec:'', type:'deepbowl', img:'images/hakumei-hachi.jpg' },
-      { id:'komen-ame', name:'湖面 縁広鉢 飴', price:'¥4,800', desc:'飴色の縁が、水色の見込みを囲む広口の鉢', spec:'', type:'deepbowl', img:'images/komen-ame.jpg' },
-      { id:'komen-kuro', name:'湖面 縁広鉢 黒', price:'¥4,800', desc:'黒い縁に、さざ波のような渦が浮かぶ広口の鉢', spec:'', type:'deepbowl', img:'images/komen-kuro.jpg' },
-      { id:'hoshikuzu-ao', name:'星屑 碗 青緑', price:'¥4,200', desc:'青緑の地に、細かな粒が星のように散る碗', spec:'', type:'bowl', img:'images/hoshikuzu-ao.jpg' },
-      { id:'hoshikuzu-sabi', name:'星屑 碗 錆', price:'¥4,200', desc:'錆色と青が混ざり合う、ざらりとした肌の碗', spec:'', type:'bowl', img:'images/hoshikuzu-sabi.jpg' },
+      { id:'akenoumi-hachi', name:'明けの海 鉢', price:'¥5,200', desc:'白い見込みに、青緑の釉薬が波のように流れる鉢', spec:'直径15cm × 高さ4cm／電子レンジ・食洗機 可', type:'deepbowl', img:'images/akenoumi-hachi.jpg', more:['images/akenoumi-hachi-2.jpg','images/akenoumi-hachi-3.jpg'] },
+      { id:'hakumei-hachi', name:'薄明 鉢', price:'¥4,500', desc:'明け方の空のような、淡い青と砂色の鉢', spec:'電子レンジ・食洗機 可', type:'deepbowl', img:'images/hakumei-hachi.jpg' },
+      { id:'komen-ame', name:'湖面 縁広鉢 飴', price:'¥4,800', desc:'飴色の縁が、水色の見込みを囲む広口の鉢', spec:'電子レンジ・食洗機 可', type:'deepbowl', img:'images/komen-ame.jpg' },
+      { id:'komen-kuro', name:'湖面 縁広鉢 黒', price:'¥4,800', desc:'黒い縁に、さざ波のような渦が浮かぶ広口の鉢', spec:'電子レンジ・食洗機 可', type:'deepbowl', img:'images/komen-kuro.jpg' },
+      { id:'hoshikuzu-ao', name:'星屑 碗 青緑', price:'¥4,200', desc:'青緑の地に、細かな粒が星のように散る碗', spec:'電子レンジ・食洗機 可', type:'bowl', img:'images/hoshikuzu-ao.jpg' },
+      { id:'hoshikuzu-sabi', name:'星屑 碗 錆', price:'¥4,200', desc:'錆色と青が混ざり合う、ざらりとした肌の碗', spec:'電子レンジ・食洗機 可', type:'bowl', img:'images/hoshikuzu-sabi.jpg' },
     ]},
     { title:'マグ・カップ', items:[
-      { id:'yoizora-tachi', name:'宵空 マグ', price:'¥4,200', desc:'夜空のような青が流れ落ちる、ふくらみのあるマグ', spec:'', type:'mug', img:'images/yoizora-tachi.jpg' },
-      { id:'yoizora-maru', name:'宵空 丸マグ', price:'¥4,200', desc:'同じ青をまとった、背の低い広口のマグ', spec:'', type:'mug', img:'images/yoizora-maru.jpg' },
-      { id:'asagiri-mug', name:'朝霧 マグ', price:'¥3,900', desc:'白い刷毛あとが残る外側と、青緑の内側のマグ', spec:'', type:'mug', img:'images/asagiri-mug.jpg' },
-      { id:'awayuki-soup', name:'淡雪 スープカップ', price:'¥4,200', desc:'持ち手のついた、口の広い大ぶりのカップ', spec:'', type:'mug', img:'images/awayuki-soup.jpg' },
-      { id:'awayuki-tsutsu', name:'淡雪 筒カップ', price:'¥3,400', desc:'高台の切り込みが目をひく、持ち手のないカップ', spec:'', type:'cup', img:'images/awayuki-tsutsu.jpg' },
-      { id:'awayuki-kodai', name:'淡雪 高台カップ', price:'¥3,200', desc:'丸い胴を高台が支える、手で包みたくなるカップ', spec:'', type:'cup', img:'images/awayuki-kodai.jpg' },
+      { id:'yoizora-tachi', name:'宵空 マグ', price:'¥4,200', desc:'夜空のような青が流れ落ちる、ふくらみのあるマグ', spec:'電子レンジ・食洗機 可', type:'mug', img:'images/yoizora-tachi.jpg' },
+      { id:'yoizora-maru', name:'宵空 丸マグ', price:'¥4,200', desc:'同じ青をまとった、背の低い広口のマグ', spec:'電子レンジ・食洗機 可', type:'mug', img:'images/yoizora-maru.jpg' },
+      { id:'asagiri-mug', name:'朝霧 マグ', price:'¥3,900', desc:'白い刷毛あとが残る外側と、青緑の内側のマグ', spec:'電子レンジ・食洗機 可', type:'mug', img:'images/asagiri-mug.jpg' },
+      { id:'awayuki-soup', name:'淡雪 スープカップ', price:'¥4,200', desc:'持ち手のついた、口の広い大ぶりのカップ', spec:'電子レンジ・食洗機 可', type:'mug', img:'images/awayuki-soup.jpg' },
+      { id:'awayuki-tsutsu', name:'淡雪 筒カップ', price:'¥3,400', desc:'高台の切り込みが目をひく、持ち手のないカップ', spec:'電子レンジ・食洗機 可', type:'cup', img:'images/awayuki-tsutsu.jpg' },
+      { id:'awayuki-kodai', name:'淡雪 高台カップ', price:'¥3,200', desc:'丸い胴を高台が支える、手で包みたくなるカップ', spec:'電子レンジ・食洗機 可', type:'cup', img:'images/awayuki-kodai.jpg' },
     ]},
     { title:'酒器', items:[
-      { id:'awayuki-katakuchi', name:'淡雪 片口', price:'¥4,800', desc:'淡い水色の内側に、小さな注ぎ口のついた片口', spec:'', type:'deepbowl', img:'images/awayuki-katakuchi.jpg' },
-      { id:'shingetsu-maru', name:'新月 ゴブレット 丸', price:'¥5,500', desc:'つや消しの黒に、素地の縁取りがのぞく丸い杯', spec:'', type:'cup', img:'images/shingetsu-maru.jpg' },
-      { id:'shingetsu-hoso', name:'新月 ゴブレット 細', price:'¥5,500', desc:'すらりと背の高い、黒い脚付きの杯', spec:'', type:'cup', img:'images/shingetsu-hoso.jpg' },
+      { id:'awayuki-katakuchi', name:'淡雪 片口', price:'¥4,800', desc:'淡い水色の内側に、小さな注ぎ口のついた片口', spec:'電子レンジ・食洗機 可', type:'deepbowl', img:'images/awayuki-katakuchi.jpg' },
+      { id:'shingetsu-maru', name:'新月 ゴブレット 丸', price:'¥5,500', desc:'つや消しの黒に、素地の縁取りがのぞく丸い杯', spec:'電子レンジ・食洗機 可', type:'cup', img:'images/shingetsu-maru.jpg' },
+      { id:'shingetsu-hoso', name:'新月 ゴブレット 細', price:'¥5,500', desc:'すらりと背の高い、黒い脚付きの杯', spec:'電子レンジ・食洗機 可', type:'cup', img:'images/shingetsu-hoso.jpg' },
     ]},
   ];
 
@@ -480,6 +489,10 @@
 
   // 画像（写真）を優先し、無い場合は青磁イラストにフォールバック
   function media(p){
+    if(p.more){ // 写真が2枚以上: 横に送って見る
+      return '<div class="strip">' + [p.img, ...p.more].map((src, i) =>
+        '<img src="'+src+'" alt="'+p.name+(i ? '（別の角度 '+i+'）' : '。'+p.desc)+'" width="1000" height="1250" loading="lazy">').join('') + '</div>';
+    }
     if(p.img){
       return '<img src="'+p.img+'" alt="'+p.name+'。'+p.desc+'" width="1000" height="1250" loading="lazy" '+
              'onerror="this.parentNode.innerHTML=window.__vessel(\''+p.type+'\')">';
@@ -499,12 +512,21 @@
     el.className = 'card';
     el.innerHTML =
       '<div class="ph">'+media(p)+'</div>'+
+      (p.more ? '<div class="thumbs">'+[p.img, ...p.more].map((src, i) => '<button type="button" aria-label="'+p.name+'の写真'+(i+1)+'"'+(i ? '' : ' aria-current="true"')+'><img src="'+src+'" alt="" loading="lazy"></button>').join('')+'</div>' : '')+
       '<h4 id="name-'+p.id+'">'+p.name+'</h4>'+
       '<p class="desc">'+p.desc+'</p>'+
       (p.spec ? '<p class="spec">'+p.spec+'</p>' : '')+
       '<div class="buyline"><span class="price">'+p.price+'<small>税込</small></span>'+
       '<button class="buy" type="button" data-id="'+p.id+'" id="buy-'+p.id+'" aria-labelledby="name-'+p.id+' buy-'+p.id+'">カートに入れる</button></div>';
     el.querySelector('.buy').addEventListener('click', () => onCard(p));
+    if (p.more) {
+      const strip = el.querySelector('.strip'), thumbs = [...el.querySelectorAll('.thumbs button')];
+      thumbs.forEach((b, i) => b.addEventListener('click', () => strip.scrollTo({ left: i * strip.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })));
+      strip.addEventListener('scroll', () => {
+        const now = Math.round(strip.scrollLeft / strip.clientWidth);
+        thumbs.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      }, { passive:true });
+    }
     row.appendChild(el);
    });
   });
