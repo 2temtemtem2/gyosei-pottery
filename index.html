@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>暁星 GYOSEI｜普段使いのうつわ</title>
-<meta name="description" content="暁星（ぎょうせい）の、手仕事でつくる普段使いの器。鉢、碗、マグ、カップ、片口、ゴブレットと、小さな置物をご紹介しています。">
+<title>手作りの陶器とうつわ｜暁星 GYOSEI（ぎょうせい）</title>
+<meta name="description" content="暁星（ぎょうせい）は、ひとつずつ手作りする陶器のうつわです。青い釉薬のマグカップ、鉢、碗、片口、黒いゴブレットなど、普段使いの器と小さな置物をご紹介しています。">
 <meta name="theme-color" content="#111716">
 <link rel="canonical" href="https://gyosei-utsuwa.netlify.app/">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -12,13 +12,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="暁星 GYOSEI">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="暁星 GYOSEI｜普段使いの器">
+<meta property="og:title" content="手作りの陶器とうつわ｜暁星 GYOSEI">
 <meta property="og:description" content="毎日の暮らしのための、手仕事の器。">
 <meta property="og:url" content="https://gyosei-utsuwa.netlify.app/">
 <meta property="og:image" content="https://gyosei-utsuwa.netlify.app/images/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://gyosei-utsuwa.netlify.app/#website","url":"https://gyosei-utsuwa.netlify.app/","name":"暁星 GYOSEI","alternateName":["暁星","GYOSEI","ぎょうせい"],"inLanguage":"ja","publisher":{"@id":"https://gyosei-utsuwa.netlify.app/#organization"}},
+ {"@type":"Organization","@id":"https://gyosei-utsuwa.netlify.app/#organization","name":"暁星 GYOSEI","url":"https://gyosei-utsuwa.netlify.app/","logo":"https://gyosei-utsuwa.netlify.app/images/apple-touch-icon.png","description":"手作りの陶器（うつわ、マグカップ、酒器、置物）","sameAs":["https://www.instagram.com/gyosei_utsuwa/"]}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
@@ -152,13 +158,13 @@
 <section class="wrap intro">
   <div>
     <p class="lead">名もない一日を、少しだけ豊かに。</p>
-    <p>暁星は、夜明けにひときわ輝く明けの明星。飽きのこないかたち、料理を引き立てる色。毎日使ってこそ育っていく、普段使いの器です。</p>
+    <p>暁星（ぎょうせい）は、夜明けにひときわ輝く明けの明星。飽きのこないかたち、料理を引き立てる色。毎日使ってこそ育っていく、手作りの陶器です。</p>
   </div>
   <a class="cta" href="#works">器を見る</a>
 </section>
 
 <section class="wrap works" id="works">
-  <h2 class="sec-title">うつわ</h2>
+  <h2 class="sec-title">手作りのうつわ</h2>
   <p class="works-note" id="soon-note" hidden>オンラインショップは、ただいま販売準備中です。</p>
   <p class="handmade">すべて職人の手作業のため、一点一点、色合いと形がやや異なります。写真と異なる表情も、手仕事の味わいとしてお楽しみください。</p>
   <div id="product-groups"></div>
@@ -183,7 +189,7 @@
     <div><h3>配送について</h3><p>ご注文から3〜5営業日以内に発送します。割れ物のため、緩衝材で丁寧に梱包してお届けします。</p></div>
     <div><h3>送料</h3><p>全国一律 ¥770</p></div>
     <div><h3>お支払い</h3><p>クレジットカード（Stripe決済）。カード情報は当店に保存されません。</p></div>
-    <div><h3>返品・交換</h3><p>破損・不良品は、到着後7日以内にご連絡ください。くわしくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご覧ください。</p></div>
+    <div><h3>返品・交換</h3><p>破損・不良品は、到着後3日以内にご連絡ください。くわしくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご覧ください。</p></div>
     <div><h3>お問い合わせ</h3><p><a href="mailto:freemail.service05@gmail.com">freemail.service05@gmail.com</a></p></div>
   </div>
 </section>
@@ -328,7 +334,7 @@
   // 画像（写真）を優先し、無い場合は青磁イラストにフォールバック
   function media(p){
     if(p.img){
-      return '<img src="'+p.img+'" alt="'+p.name+'" width="1000" height="1250" loading="lazy" '+
+      return '<img src="'+p.img+'" alt="'+p.name+'。'+p.desc+'" width="1000" height="1250" loading="lazy" '+
              'onerror="this.parentNode.innerHTML=window.__vessel(\''+p.type+'\')">';
     }
     return vesselSVG(p.type);
