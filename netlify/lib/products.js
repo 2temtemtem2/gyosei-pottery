@@ -11,7 +11,7 @@ const PRODUCTS = {
   'yoizora-tachi': { name: '宵空 マグ', amount: 4200, stock: 3 },
   'yoizora-maru': { name: '宵空 丸マグ', amount: 4200, stock: 3 },
   'asagiri-mug': { name: '朝霧 マグ', amount: 3900, stock: 3 },
-  'awayuki-soup': { name: '淡雪 スープカップ', amount: 4200, stock: 3 },
+  'awayuki-soup': { name: '淡雪 スープカップ', amount: 4200, stock: 1 },
   'awayuki-tsutsu': { name: '淡雪 筒カップ', amount: 3400, stock: 3 },
   'awayuki-kodai': { name: '淡雪 高台カップ', amount: 3200, stock: 3 },
   'awayuki-katakuchi': { name: '淡雪 片口', amount: 4800, stock: 3 },
