@@ -37,6 +37,11 @@
       <p>もうしばらくお待ちください。<br>オンラインショップはまもなくオープンします。</p>
       <a class="back" href="index.html">← 暁星のトップへ</a>
     </div>
+    <div id="sold" class="hidden">
+      <h1>売り切れました</h1>
+      <p>申し訳ありません。この器は、ただいま在庫がありません。</p>
+      <a class="back" href="index.html">← ほかの器を見る</a>
+    </div>
     <div id="err" class="hidden">
       <h1>うまく進めませんでした</h1>
       <p>お手数ですが、もう一度お試しください。</p>
@@ -51,9 +56,15 @@
     'akenoumi-hachi': { name:'明けの海 鉢', price:'¥5,200' },
     'hakumei-hachi': { name:'薄明 鉢', price:'¥4,500' },
     'komen-ame': { name:'湖面 縁広鉢 飴', price:'¥4,800' },
+    'ruri-izumi': { name:'瑠璃の泉 鉢', price:'¥4,800' },
+    'nagisa-hachi': { name:'渚 鉢', price:'¥4,800' },
+    'yoizora-hachi': { name:'宵空 鉢', price:'¥5,000' },
+    'akane-hachi': { name:'茜空 鉢', price:'¥5,000' },
     'komen-kuro': { name:'湖面 縁広鉢 黒', price:'¥4,800' },
+    'komen-fukazara': { name:'湖面 深皿', price:'¥5,200' },
     'hoshikuzu-ao': { name:'星屑 碗 青緑', price:'¥4,200' },
     'hoshikuzu-sabi': { name:'星屑 碗 錆', price:'¥4,200' },
+    'midori-fuchi': { name:'翠の淵 碗', price:'¥4,500' },
     'yoizora-tachi': { name:'宵空 マグ', price:'¥4,200' },
     'yoizora-maru': { name:'宵空 丸マグ', price:'¥4,200' },
     'asagiri-mug': { name:'朝霧 マグ', price:'¥3,900' },
@@ -65,7 +76,7 @@
     'shingetsu-hoso': { name:'新月 ゴブレット 細', price:'¥5,500' },
   };
   const id = new URLSearchParams(location.search).get('item');
-  const show = (elId) => { ['loading','soon','err'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(elId).classList.remove('hidden'); };
+  const show = (elId) => { ['loading','soon','sold','err'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(elId).classList.remove('hidden'); };
 
   const info = INFO[id];
   if (info) { document.getElementById('pname').textContent = info.name; document.getElementById('pprice').textContent = info.price; }
@@ -79,6 +90,7 @@
       });
       if (res.status === 503) { show('soon'); return; }      // Stripe未設定
       const data = await res.json();
+      if (res.status === 409) { show('sold'); return; }      // 売り切れ
       if (data.url) { location.href = data.url; return; }    // Stripe決済ページへ
       show('err');
     } catch (e) { show('err'); }
