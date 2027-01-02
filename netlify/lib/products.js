@@ -4,7 +4,7 @@
 const PRODUCTS = {
   'akenoumi-hachi': { name: '明けの海 鉢', amount: 5200, stock: 4 },
   'hakumei-hachi': { name: '薄明 鉢', amount: 4500, stock: 1 },
-  'komen-ame': { name: '湖面 縁広鉢 飴', amount: 4800, stock: 3 },
+  'komen-ame': { name: '湖面 縁広鉢 飴', amount: 4800, stock: 1 },
   'ruri-izumi': { name: '瑠璃の泉 鉢', amount: 4800, stock: 2 },
   'nagisa-hachi': { name: '渚 鉢', amount: 4800, stock: 2 },
   'yoizora-hachi': { name: '宵空 鉢', amount: 5000, stock: 2 },
