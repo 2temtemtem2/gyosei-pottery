@@ -1,5 +1,6 @@
 # Netlify 設定
 [build]
+  command = "node netlify/build-items.js"   # 器ごとのページと sitemap.xml を作る
   publish = "."                      # 静的ファイルはリポジトリ直下
   functions = "netlify/functions"    # サーバー関数の置き場
 
