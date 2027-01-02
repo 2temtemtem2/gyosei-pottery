@@ -20,7 +20,7 @@ const PRODUCTS = {
   'awayuki-soup': { name: '淡雪 スープカップ', amount: 4200, stock: 1 },
   'awayuki-tsutsu': { name: '淡雪 筒カップ', amount: 3400, stock: 1 },
   'awayuki-kodai': { name: '淡雪 高台カップ', amount: 3200, stock: 3 },
-  'awayuki-katakuchi': { name: '淡雪 片口', amount: 4800, stock: 3 },
+  'awayuki-katakuchi': { name: '淡雪 片口', amount: 4800, stock: 1 },
   'shingetsu-maru': { name: '新月 ゴブレット 丸', amount: 5500, stock: 3 },
   'shingetsu-hoso': { name: '新月 ゴブレット 細', amount: 5500, stock: 1 },
 };
