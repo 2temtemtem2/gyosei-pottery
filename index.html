@@ -74,6 +74,9 @@
   .thumbs button:hover { opacity:1; }
   .thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
   .card h4 { font-family:'Shippori Mincho',serif; font-size:21px; font-weight:500; letter-spacing:.06em; line-height:1.6; margin-top:18px; }
+  .card h4 a { color:inherit; text-decoration:none; } .card h4 a:hover { text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px; }
+  #product-groups .ph { cursor:pointer; }
+  .card .links { display:flex; flex-wrap:wrap; gap:0 20px; }
   .card .desc { font-size:14px; line-height:1.8; color:var(--sub); margin-top:2px; }
   .card .spec { font-size:13px; line-height:1.8; color:var(--sub); margin-top:4px; }
   .card .spec span { display:inline-block; margin-right:1em; }
@@ -285,7 +288,8 @@
      このファイル / netlify/lib/products.js（実際に請求される金額と在庫） / pay.html */
   /* spec にサイズや「電子レンジ可」などを書くと、説明文の下に表示されます。空なら何も出ません。
      写真が2枚以上あるときは、2枚目からを more:['images/….jpg'] に並べます。
-     例）spec:'径12cm × 高さ6cm／電子レンジ可' */
+     例）spec:'径12cm × 高さ6cm／電子レンジ可'
+     器ごとのページ（/utsuwa/<id>）は、公開のときに netlify/build-items.js がここから作ります。長い紹介文は netlify/lib/item-text.js。 */
   const GROUPS = [
     { title:'鉢・碗', items:[
       { id:'akenoumi-hachi', name:'明けの海 鉢', price:'¥5,200', desc:'白い見込みに、青緑の釉薬が波のように流れる鉢', spec:'直径15cm × 高さ5cm／電子レンジ・食洗機 可', type:'deepbowl', img:'images/akenoumi-hachi-3.jpg', more:['images/akenoumi-hachi-2.jpg'] },
@@ -416,7 +420,7 @@
     const pieces = ids.reduce((n, id) => n + cart[id], 0);
     const sub = ids.reduce((n, id) => n + cart[id] * amount(ITEMS[id]), 0);
 
-    document.querySelectorAll('.card .buy').forEach(b => {
+    document.querySelectorAll('.buy[data-id]').forEach(b => {
       const n = cart[b.dataset.id] || 0;
       const sold = stock && limit(b.dataset.id) < 1;
       b.disabled = !shopOpen || sold;
@@ -425,7 +429,7 @@
       b.classList.toggle('in', shopOpen && !sold && n > 0);
       b.textContent = !shopOpen ? '販売準備中' : sold ? '売り切れ' : n ? 'カートを見る' : 'カートに入れる';
     });
-    $('soon-note').hidden = shopOpen;
+    if ($('soon-note')) $('soon-note').hidden = shopOpen;
     $('cart-open').hidden = !shopOpen;
     $('cart-count').textContent = pieces || '';
     $('cart-open').setAttribute('aria-label', 'カートを見る（' + pieces + '点）');
@@ -520,7 +524,7 @@
 
   // 種類ごとに見出しを付けて、商品カードを描画
   const groups = document.getElementById('product-groups');
-  GROUPS.forEach(g=>{
+  if (groups) GROUPS.forEach(g=>{
    const h = document.createElement('h3'); h.className = 'group'; h.textContent = g.title;
    const row = document.createElement('div'); row.className = 'row';
    groups.append(h, row);
@@ -530,12 +534,14 @@
     el.innerHTML =
       '<div class="ph">'+media(p)+'</div>'+
       (p.more ? '<div class="thumbs">'+[p.img, ...p.more].map((src, i) => '<button type="button" aria-label="'+p.name+'の写真'+(i+1)+'"'+(i ? '' : ' aria-current="true"')+'><img src="'+src+'" alt="" loading="lazy"></button>').join('')+'</div>' : '')+
-      '<h4 id="name-'+p.id+'">'+p.name+'</h4>'+
+      '<h4 id="name-'+p.id+'"><a href="/utsuwa/'+p.id+'">'+p.name+'</a></h4>'+
       '<p class="desc">'+p.desc+'</p>'+
       (p.spec ? '<p class="spec">'+p.spec.split('／').map(x => '<span>'+x+'</span>').join('')+'</p>' : '')+
       '<div class="buyline"><span class="price">'+p.price+'<small>税込</small></span><span class="stock" id="stock-'+p.id+'"></span>'+
       '<button class="buy" type="button" data-id="'+p.id+'" id="buy-'+p.id+'" aria-labelledby="name-'+p.id+' buy-'+p.id+'">カートに入れる</button></div>'+
-      '<a class="order" aria-label="'+p.name+'の受注生産を相談する" href="'+orderMail(p)+'">受注生産を相談する</a>';
+      '<div class="links"><a class="order" aria-label="'+p.name+'をくわしく見る" href="/utsuwa/'+p.id+'">くわしく見る</a>'+
+      '<a class="order" aria-label="'+p.name+'の受注生産を相談する" href="'+orderMail(p)+'">受注生産を相談する</a></div>';
+    el.querySelector('.ph').addEventListener('click', () => { location.href = '/utsuwa/' + p.id; });
     el.querySelector('.buy').addEventListener('click', () => onCard(p));
     if (p.more) {
       const strip = el.querySelector('.strip'), thumbs = [...el.querySelectorAll('.thumbs button')];
@@ -548,6 +554,9 @@
     row.appendChild(el);
    });
   });
+
+  // 器ごとのページ（netlify/build-items.js が作る）のボタン
+  if (!groups) document.querySelectorAll('.buy[data-id]').forEach(b => b.addEventListener('click', () => onCard(ITEMS[b.dataset.id])));
 
   loadCart();
   render();
