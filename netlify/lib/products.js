@@ -7,7 +7,7 @@ const PRODUCTS = {
   'komen-ame': { name: '湖面 縁広鉢 飴', amount: 4800, stock: 3 },
   'komen-kuro': { name: '湖面 縁広鉢 黒', amount: 4800, stock: 3 },
   'hoshikuzu-ao': { name: '星屑 碗 青緑', amount: 4200, stock: 1 },
-  'hoshikuzu-sabi': { name: '星屑 碗 錆', amount: 4200, stock: 3 },
+  'hoshikuzu-sabi': { name: '星屑 碗 錆', amount: 4200, stock: 1 },
   'yoizora-tachi': { name: '宵空 マグ', amount: 4200, stock: 3 },
   'yoizora-maru': { name: '宵空 丸マグ', amount: 4200, stock: 3 },
   'asagiri-mug': { name: '朝霧 マグ', amount: 3900, stock: 3 },
