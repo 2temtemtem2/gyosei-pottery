@@ -420,7 +420,7 @@
       const sold = stock && limit(b.dataset.id) < 1;
       b.disabled = !shopOpen || sold;
       b.classList.toggle('in', shopOpen && !sold && n > 0);
-      b.textContent = !shopOpen ? '販売準備中' : sold ? '受注生産のみ' : n ? 'カートを見る' : 'カートに入れる';
+      b.textContent = !shopOpen ? '販売準備中' : sold ? '売り切れ' : n ? 'カートを見る' : 'カートに入れる';
     });
     $('soon-note').hidden = shopOpen;
     $('cart-open').hidden = !shopOpen;
