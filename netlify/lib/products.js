@@ -8,6 +8,7 @@ const PRODUCTS = {
   'ruri-izumi': { name: '瑠璃の泉 鉢', amount: 4800, stock: 2 },
   'nagisa-hachi': { name: '渚 鉢', amount: 4800, stock: 2 },
   'yoizora-hachi': { name: '宵空 鉢', amount: 5000, stock: 2 },
+  'akane-hachi': { name: '茜空 鉢', amount: 5000, stock: 0 },
   'komen-kuro': { name: '湖面 縁広鉢 黒', amount: 4800, stock: 2 },
   'komen-fukazara': { name: '湖面 深皿', amount: 5200, stock: 1 },
   'hoshikuzu-ao': { name: '星屑 碗 青緑', amount: 4200, stock: 1 },
