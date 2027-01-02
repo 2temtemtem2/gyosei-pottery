@@ -6,6 +6,7 @@ const PRODUCTS = {
   'hakumei-hachi': { name: '薄明 鉢', amount: 4500, stock: 3 },
   'komen-ame': { name: '湖面 縁広鉢 飴', amount: 4800, stock: 3 },
   'komen-kuro': { name: '湖面 縁広鉢 黒', amount: 4800, stock: 3 },
+  'komen-fukazara': { name: '湖面 深皿', amount: 5200, stock: 1 },
   'hoshikuzu-ao': { name: '星屑 碗 青緑', amount: 4200, stock: 1 },
   'hoshikuzu-sabi': { name: '星屑 碗 錆', amount: 4200, stock: 1 },
   'yoizora-tachi': { name: '宵空 マグ', amount: 4200, stock: 3 },
